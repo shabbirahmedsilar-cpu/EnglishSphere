@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnglishSphere — Learn English</title>
+  <style>
+    :root {
+      --cream: #f8f3eb;
+      --paper: #fffdf9;
+      --brown: #3d2921;
+      --muted: #806e62;
+      --coffee: #70452f;
+      --caramel: #bd7948;
+      --sage: #72836a;
+      --line: #eadfd2;
+      --shadow: 0 10px 28px rgba(61, 41, 33, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .app {
+      width: min(100% - 28px, 980px);
+      margin: 0 auto;
+      padding: 22px 0 40px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      color: white;
+      background: var(--coffee);
+      font-size: 23px;
+    }
+
+    h1 { font-size: 23px; margin: 0; letter-spacing: -.5px; }
+    .tagline { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
+    button, select, input, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 700;
+    }
+
+    .admin-btn { background: #eee3d7; color: var(--brown); }
+    .admin-btn.active { background: var(--sage); color: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: 22px;
+      color: white;
+      background:
+        radial-gradient(circle at 84% 20%, rgba(228,177,119,.45), transparent 28%),
+        linear-gradient(120deg, #3b2922, #71452e);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "Aa";
+      position: absolute;
+      right: 28px;
+      bottom: -25px;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 116px;
+      color: rgba(255,255,255,.10);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #f1c99f;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .hero h2 { margin: 0; max-width: 570px; font: 700 30px Georgia, serif; }
+    .hero p { max-width: 510px; line-height: 1.5; color: #f4e8dd; }
+
+    .class-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 16px;
+    }
+
+    select {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--brown);
+      background: var(--paper);
+    }
+
+    .class-label { font-weight: 700; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 25px;
+    }
+
+    .category {
+      padding: 16px 10px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--brown);
+      box-shadow: 0 4px 12px rgba(61,41,33,.03);
+    }
+
+    .category span { display: block; font-size: 23px; margin-bottom: 7px; }
+    .category.selected { border-color: var(--caramel); background: #fff7ed; }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+
+    .section-title h2 { margin: 0; font: 700 22px Georgia, serif; }
+    .section-title small { color: var(--muted); }
+
+    .admin-panel {
+      display: none;
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--caramel);
+      border-radius: 18px;
+      background: #fff8ef;
+    }
+
+    .admin-panel.show { display: block; }
+    .admin-panel h3 { margin: 0 0 12px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .admin-panel input, .admin-panel select, .admin-panel textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--brown);
+    }
+
+    .admin-panel textarea { min-height: 88px; resize: vertical; margin-top: 10px; }
+    .add-btn { margin-top: 10px; background: var(--sage); color: white; }
+
+    #items { display: grid; gap: 12px; }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(61,41,33,.03);
+    }
+
+    .item h3 { margin: 5px 0 7px; font-size: 17px; }
+    .item p { margin: 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
+    .badge {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 5px 9px;
+      color: var(--coffee);
+      background: #f1e6d9;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .delete-btn { align-self: flex-start; padding: 7px 10px; color: #8c3b32; background: #fae9e5; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); background: var(--paper); border-radius: 16px; }
+
+    footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 22px; }
+      .hero h2 { font-size: 25px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      header { align-items: flex-start; }
+      .admin-btn { padding: 9px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">Aa</div>
+        <div>
+          <h1>EnglishSphere</h1>
+          <p class="tagline">Learn English. Speak with confidence.</p>
+        </div>
+      </div>
+      <button id="adminToggle" class="admin-btn" type="button">Teacher Admin</button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Your English learning space</p>
+      <h2>Small steps. Strong English.</h2>
+      <p>Explore class-wise notes, test formats, grammar practice, and spoken-English activities.</p>
+    </section>
+
+    <div class="class-row">
+      <span class="class-label">Choose class</span>
+      <select id="classSelect" aria-label="Choose class"></select>
+    </div>
+
+    <nav class="categories" aria-label="Learning sections">
+      <button class="category selected" data-type="All"><span>📚</span>All</button>
+      <button class="category" data-type="Note"><span>📝</span>Notes</button>
+      <button class="category" data-type="Test Format"><span>📋</span>Test Formats</button>
+      <button class="category" data-type="Practice"><span>💬</span>Practice</button>
+    </nav>
+
+    <section id="adminPanel" class="admin-panel">
+      <h3>Add class material</h3>
+      <div class="form-grid">
+        <input id="titleInput" placeholder="Title (e.g. Nouns)" maxlength="80">
+        <select id="typeInput" aria-label="Material type">
+          <option>Note</option>
+          <option>Test Format</option>
+          <option>Practice</option>
+        </select>
+      </div>
+      <textarea id="contentInput" placeholder="Write the note, test format, or speaking activity..."></textarea>
+      <button id="addButton" class="add-btn" type="button">Add to selected class</button>
+    </section>
+
+    <div class="section-title">
+      <h2 id="listTitle">Class 5 materials</h2>
+      <small>English • RBSE</small>
+    </div>
+    <section id="items"></section>
+
+    <footer>EnglishSphere · English learning for Classes 5–12</footer>
+  </main>
+
+  <script>
+    const classSelect = document.getElementById("classSelect");
+    const itemsBox = document.getElementById("items");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminToggle = document.getElementById("adminToggle");
+    const listTitle = document.getElementById("listTitle");
+
+    for (let grade = 5; grade <= 12; grade++) {
+      const option = document.createElement("option");
+      option.value = grade;
+      option.textContent = `Class ${grade}`;
+      classSelect.appendChild(option);
+    }
+
+    const starterItems = [
+      { id: 1, grade: 5, type: "Note", title: "Nouns", content: "A noun names a person, place, animal, or thing. Examples: teacher, school, dog, book." },
+      { id: 2, grade: 5, type: "Test Format", title: "Sample English Test", content: "Reading: 10 marks\\nGrammar: 15 marks\\nWriting: 15 marks\\nVocabulary: 10 marks" },
+      { id: 3, grade: 5, type: "Practice", title: "Speak about yourself", content: "Practice introducing yourself: your name, class, favourite subject, and hobby." },
+      { id: 4, grade: 6, type: "Note", title: "Simple Present Tense", content: "Use the simple present for habits and general facts. Example: She reads every day." }
+    ];
+
+    let materials = JSON.parse(localStorage.getItem("englishSphereMaterials") || "null") || starterItems;
+    let activeType = "All";
+    let isAdmin = false;
+
+    function saveMaterials() {
+      localStorage.setItem("englishSphereMaterials", JSON.stringify(materials));
+    }
+
+    function render() {
+      const grade = Number(classSelect.value);
+      listTitle.textContent = `Class ${grade} materials`;
+      itemsBox.replaceChildren();
+
+      const visible = materials.filter(item =>
+        item.grade === grade && (activeType === "All" || item.type === activeType)
+      );
+
+      if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No materials here yet. The teacher can add some in Admin Mode.";
+        itemsBox.appendChild(empty);
+        return;
+      }
+
+      visible.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "item";
+
+        const text = document.createElement("div");
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = item.type;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const content = document.createElement("p");
+        content.textContent = item.content;
+
+        text.append(badge, title, content);
+        card.appendChild(text);
+
+        if (isAdmin) {
+          const del = document.createElement("button");
+          del.className = "delete-btn";
+          del.type = "button";
+          del.textContent = "Delete";
+          del.addEventListener("click", () => {
+            materials = materials.filter(material => material.id !== item.id);
+            saveMaterials();
+            render();
+          });
+          card.appendChild(del);
+        }
+
+        itemsBox.appendChild(card);
+      });
+    }
+
+    classSelect.addEventListener("change", render);
+
+    document.querySelectorAll(".category").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".category.selected")?.classList.remove("selected");
+        button.classList.add("selected");
+        activeType = button.dataset.type;
+        render();
+      });
+    });
+
+    adminToggle.addEventListener("click", () => {
+      isAdmin = !isAdmin;
+      adminPanel.classList.toggle("show", isAdmin);
+      adminToggle.classList.toggle("active", isAdmin);
+      adminToggle.textContent = isAdmin ? "Exit Admin Mode" : "Teacher Admin";
+      render();
+    });
+
+    document.getElementById("addButton").addEventListener("click", () => {
+      const title = document.getElementById("titleInput").value.trim();
+      const content = document.getElementById("contentInput").value.trim();
+      const type = document.getElementById("typeInput").value;
+
+      if (!title || !content) {
+        alert("Please enter both a title and content.");
+        return;
+      }
+
+      materials.push({
+        id: Date.now(),
+        grade: Number(classSelect.value),
+        type,
+        title,
+        content
+      });
+
+      saveMaterials();
+      document.getElementById("titleInput").value = "";
+      document.getElementById("contentInput").value = "";
+      activeType = "All";
+      document.querySelector(".category.selected")?.classList.remove("selected");
+      document.querySelector('[data-type="All"]').classList.add("selected");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
