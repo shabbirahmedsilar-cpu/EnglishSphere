@@ -18,7 +18,7 @@ button{cursor:pointer}
 .app{max-width:720px;margin:auto;padding:18px 16px calc(94px + env(safe-area-inset-bottom))}
 header{height:46px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:bold}
-.logo{width:32px;height:32px}
+.logo{width:36px;height:36px;border-radius:10px;object-fit:cover;background:#fff;box-shadow:var(--shadow)}
 .round{border:0;background:var(--cream);border-radius:50%;width:38px;height:38px;font-size:18px}
 h1{font-size:29px;margin:18px 0 5px}
 h2{font-size:21px;margin:23px 0 12px}
@@ -32,11 +32,13 @@ p{margin:0;color:var(--muted);line-height:1.45}
  background:radial-gradient(circle at 86% 38%,#b27b3c 0 9%,transparent 10%),
  radial-gradient(circle at 87% 38%,#cfac70 0 14%,transparent 15%),
  linear-gradient(115deg,#321b0d,#603817 62%,#855326);
+ background-size:cover;background-position:center;
  display:flex;flex-direction:column;justify-content:center;position:relative}
 .hero:after{content:"📚  🌍";position:absolute;right:14px;bottom:17px;font-size:40px;filter:drop-shadow(0 5px 4px #1d100b66)}
+.hero.has-bg:after{display:none}
 .hero .script{font-family:"Brush Script MT","Segoe Script",cursive;font-size:28px;font-style:italic;margin-bottom:2px}
 .hero h2{font-size:25px;margin:0 0 6px;color:white}
-.hero p{color:#f4e7d6;max-width:70%;font-size:13px}
+.hero p{color:#f4e7d6;max-width:75%;font-size:13px}
 .cta{border:0;background:#f1d596;color:#382312;border-radius:20px;padding:9px 15px;font-weight:bold;margin-top:12px;width:max-content}
 .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .shortcut{border:0;background:transparent;text-align:center;padding:7px 2px;font-size:12px}
@@ -52,14 +54,16 @@ button.card{color:var(--ink)}
 .tag{display:inline-block;border-radius:20px;background:var(--cream);padding:5px 9px;font-size:11px;margin-top:8px}
 .page{display:none}.page.active{display:block}
 .back{border:0;background:none;color:var(--brown2);padding:8px 0;font-weight:bold}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .item{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .item .grow{flex:1;min-width:0}.item p{font-size:12px}
 .item button{border:0;background:transparent;font-size:20px}
 .banner-note{border-left:4px solid var(--gold)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tool label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
-.tool input{max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:8px}
+.tool label,.admin label{display:block;font-size:12px;color:var(--muted);margin:9px 0 5px}
+.tool input,.admin input{width:100%;max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:8px}
 .pill{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 11px}
+.danger{color:#b33030;border-color:#e4b4b4}
 .bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);
  display:flex;justify-content:center;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
 .nav{border:0;background:transparent;flex:1;max-width:135px;color:var(--muted);font-size:10px;padding:5px 2px}
@@ -67,6 +71,7 @@ button.card{color:var(--ink)}
 .nav.current{color:var(--brown);font-weight:bold}
 .nav.practice{background:var(--brown);color:#fff5e4;border-radius:15px}
 .footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fffaf1;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:20;max-width:90%;text-align:center}
 body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2ad94;--line:#4b3929;--cream:#493724;--brown:#d9aa70;--brown2:#e4ba84;--shadow:0 5px 18px #0003}
 @media(max-width:390px){.app{padding-left:12px;padding-right:12px}.hero{min-height:180px}.hero:after{font-size:32px}.cards3{gap:7px}.card{padding:11px}}
 </style>
@@ -75,7 +80,8 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
 <div class="app">
 <header>
   <div class="brand">
-    <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="EnglishSphere logo">
+    <img id="appLogo" class="logo" src="logo.jpg" alt="EnglishSphere logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+    <svg id="logoFallback" class="logo" viewBox="0 0 40 40" role="img" aria-label="EnglishSphere logo" style="display:none;background:transparent">
       <circle cx="20" cy="20" r="19" fill="#6c431c"/>
       <path d="M11 10h18v4H15v5h12v4H15v5h14v4H11z" fill="#f4d994"/>
       <path d="M8 8h3v24H8z" fill="#fff8e9"/>
@@ -93,7 +99,7 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
     <input class="search" id="search" placeholder="Search notes, tests, grammar…" aria-label="Search">
     <button class="searchbtn" onclick="runSearch()">☷</button>
   </div>
-  <div class="hero">
+  <div class="hero" id="mainBanner">
     <div class="script">Learn English</div>
     <h2>one step at a time</h2>
     <p>Build your skills, improve your confidence, achieve your goals.</p>
@@ -192,10 +198,37 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   <h1>Profile & Links</h1><p class="subtitle">Your preferences are saved on this device.</p>
   <div class="card"><h3>Important links</h3><p style="margin-top:9px"><a href="https://rajeduboard.rajasthan.gov.in/" target="_blank" rel="noopener">RBSE official website ↗</a></p></div>
   <div class="card" style="margin-top:10px"><h3>App settings</h3><p>Use the moon button for dark mode. Change text size and zoom in Study Tools.</p></div>
+
+  <div class="card admin" style="margin-top:14px">
+    <h3>🔒 Admin panel</h3>
+    <div id="adminLoginBox">
+      <p class="small">Banner background aur logo upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
+      <label for="ghToken">GitHub Token</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
+      <button class="cta" id="adminLoginBtn">Admin login</button>
+    </div>
+    <div id="adminControls" style="display:none">
+      <p class="small" style="margin-bottom:8px">Admin logged in ✅</p>
+      <label for="bannerInput">Home banner background image</label>
+      <input id="bannerInput" type="file" accept="image/*">
+      <button class="pill danger" id="removeBannerBtn" style="margin-top:6px">Remove banner image</button>
+
+      <label for="logoInput" style="margin-top:14px">App logo image</label>
+      <input id="logoInput" type="file" accept="image/*">
+      <button class="pill danger" id="removeLogoBtn" style="margin-top:6px">Reset default logo</button>
+
+      <div style="margin-top:14px">
+        <button class="pill" id="adminLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
   <p class="footer">Made by Shabbir Ahmed · Version 1.0.0</p>
 </section>
 </main>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <nav class="bottom" aria-label="Main navigation">
   <button class="nav current" data-page="home"><span>⌂</span>Home</button>
@@ -206,6 +239,124 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
 </nav>
 
 <script>
+// GitHub Pages config (khali chhodne par hostname se auto-detect hota hai)
+const CONFIG={owner:"",repo:""};
+const host=location.hostname;
+const OWNER=CONFIG.owner||(host.endsWith(".github.io")?host.split(".")[0]:"");
+const REPO=CONFIG.repo||(OWNER?(location.pathname.split("/").filter(p=>p&&!p.endsWith(".html"))[0]||host):"");
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+
+let token="";
+try{token=sessionStorage.getItem("es_token")||""}catch(e){}
+let siteData={bannerBg:"",logo:""};
+const preview={bannerBg:"",logo:""};
+
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.style.display="block";
+ clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3500);
+}
+const enc=p=>p.split("/").map(encodeURIComponent).join("/");
+const toB64=buf=>{const b=new Uint8Array(buf);let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
+const fromB64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+
+async function gh(url,opts={}){
+ const headers={Accept:"application/vnd.github+json"};
+ if(token)headers.Authorization="Bearer "+token;
+ const r=await fetch(url,{...opts,headers,cache:"no-store"});
+ if(!r.ok){const e=new Error("GitHub error "+r.status);e.status=r.status;throw e}
+ return r.json();
+}
+async function getFile(path){
+ try{return await gh(`${API}/contents/${enc(path)}`)}
+ catch(e){if(e.status===404)return null;throw e}
+}
+async function putFile(path,content){
+ const old=await getFile(path);
+ await gh(`${API}/contents/${enc(path)}`,{method:"PUT",body:JSON.stringify({message:"Update "+path,content,sha:old?old.sha:undefined})});
+}
+async function saveSiteData(change){
+ const old=await getFile("data.json");
+ const d={...siteData,...(old?JSON.parse(fromB64(old.content)):{})};
+ change(d);
+ const content=toB64(new TextEncoder().encode(JSON.stringify(d,null,2)));
+ await gh(`${API}/contents/data.json`,{method:"PUT",body:JSON.stringify({message:"Update site data",content,sha:old?old.sha:undefined})});
+ siteData=d;
+}
+function applyBranding(){
+ const banner=document.getElementById("mainBanner");
+ const bg=preview.bannerBg||siteData.bannerBg;
+ if(bg){
+  banner.classList.add("has-bg");
+  banner.style.backgroundImage=`linear-gradient(115deg,rgba(25,14,7,.82),rgba(48,26,11,.62),rgba(25,14,7,.45)),url("${bg}")`;
+ }else{
+  banner.classList.remove("has-bg");
+  banner.style.backgroundImage="";
+ }
+ const logoImg=document.getElementById("appLogo");
+ const logoFallback=document.getElementById("logoFallback");
+ const logoSrc=preview.logo||siteData.logo||"logo.jpg";
+ logoImg.style.display="block";
+ logoFallback.style.display="none";
+ logoImg.src=logoSrc;
+}
+function updateAdminUI(){
+ document.getElementById("adminLoginBox").style.display=token?"none":"block";
+ document.getElementById("adminControls").style.display=token?"block":"none";
+}
+async function loadSiteData(){
+ try{const r=await fetch("data.json?t="+Date.now());if(r.ok)siteData={...siteData,...await r.json()}}catch(e){}
+ applyBranding();
+ updateAdminUI();
+}
+
+document.getElementById("adminLoginBtn").onclick=async()=>{
+ if(!OWNER)return toast("Admin upload sirf GitHub Pages par kaam karega.");
+ const t=document.getElementById("ghToken").value.trim();
+ if(!t)return toast("Token paste karo.");
+ token=t;
+ try{
+  const repo=await gh(API);
+  if(!repo.permissions||!repo.permissions.push)throw new Error("no write access");
+  try{sessionStorage.setItem("es_token",token)}catch(e){}
+  document.getElementById("ghToken").value="";
+  updateAdminUI();toast("Admin logged in ✅");
+ }catch(e){token="";toast("Login failed: "+e.message)}
+};
+document.getElementById("adminLogoutBtn").onclick=()=>{
+ token="";try{sessionStorage.removeItem("es_token")}catch(e){}
+ updateAdminUI();toast("Logged out");
+};
+async function uploadAsset(key,file){
+ if(!file)return;
+ if(file.size>10*1024*1024)return toast("Image 10 MB se chhoti honi chahiye.");
+ toast("Uploading...");
+ try{
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=`assets/${key}-${Date.now()}.${ext}`;
+  await putFile(path,toB64(await file.arrayBuffer()));
+  await saveSiteData(d=>d[key]=path);
+  preview[key]=URL.createObjectURL(file);
+  applyBranding();
+  toast("Saved ✅ 1–2 minute mein sabko dikhega.");
+ }catch(e){toast("Upload failed: "+e.message)}
+}
+document.getElementById("bannerInput").onchange=e=>uploadAsset("bannerBg",e.target.files[0]);
+document.getElementById("logoInput").onchange=e=>uploadAsset("logo",e.target.files[0]);
+document.getElementById("removeBannerBtn").onclick=async()=>{
+ if(!confirm("Banner background image hata dein?"))return;
+ toast("Removing...");
+ try{await saveSiteData(d=>d.bannerBg="");delete preview.bannerBg;applyBranding();toast("Banner image removed ✅")}
+ catch(e){toast("Failed: "+e.message)}
+};
+document.getElementById("removeLogoBtn").onclick=async()=>{
+ if(!confirm("Logo reset karein?"))return;
+ toast("Resetting...");
+ try{await saveSiteData(d=>d.logo="");delete preview.logo;applyBranding();toast("Logo reset ✅")}
+ catch(e){toast("Failed: "+e.message)}
+};
+
+/* ---------- app logic ---------- */
 const classNums=[5,6,7,8,9,10,11,12];
 const subjects=["English","Mathematics","Science","Social Science","Hindi"];
 const speakingTopics=["Introducing yourself","Everyday conversations","Asking for help politely","Speaking with confidence"];
@@ -309,6 +460,7 @@ function runSearch(){
  document.getElementById("popular").scrollIntoView({behavior:"smooth",block:"center"})
 }
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+loadSiteData();
 </script>
 </body>
 </html>
