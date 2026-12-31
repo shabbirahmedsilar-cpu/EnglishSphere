@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f0e1">
 <title>EnglishSphere</title>
-<link rel="manifest" href="manifest.json?v=4">
-<link rel="apple-touch-icon" href="assets/logo-1798741199686.jpg">
 <style>
 :root{
   --bg:#f8f0e1;--paper:#fffaf1;--card:#fffdf8;--ink:#34271d;
@@ -82,7 +80,7 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
 <div class="app">
 <header>
   <div class="brand">
-    <img id="appLogo" class="logo" src="assets/logo-1798741199686.jpg" alt="EnglishSphere logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+    <img id="appLogo" class="logo" src="logo.jpg" alt="EnglishSphere logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
     <svg id="logoFallback" class="logo" viewBox="0 0 40 40" role="img" aria-label="EnglishSphere logo" style="display:none;background:transparent">
       <circle cx="20" cy="20" r="19" fill="#6c431c"/>
       <path d="M11 10h18v4H15v5h12v4H15v5h14v4H11z" fill="#f4d994"/>
@@ -204,7 +202,7 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   <div class="card admin" style="margin-top:14px">
     <h3>🔒 Admin panel</h3>
     <div id="adminLoginBox">
-      <p class="small">Banner background upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
+      <p class="small">Banner background aur logo upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
       <label for="ghToken">GitHub Token</label>
       <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
       <button class="cta" id="adminLoginBtn">Admin login</button>
@@ -214,6 +212,11 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
       <label for="bannerInput">Home banner background image</label>
       <input id="bannerInput" type="file" accept="image/*">
       <button class="pill danger" id="removeBannerBtn" style="margin-top:6px">Remove banner image</button>
+
+      <label for="logoInput" style="margin-top:14px">App logo image</label>
+      <input id="logoInput" type="file" accept="image/*">
+      <button class="pill danger" id="removeLogoBtn" style="margin-top:6px">Reset default logo</button>
+
       <div style="margin-top:14px">
         <button class="pill" id="adminLogoutBtn">Logout</button>
       </div>
@@ -245,8 +248,8 @@ const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 
 let token="";
 try{token=sessionStorage.getItem("es_token")||""}catch(e){}
-let siteData={bannerBg:""};
-const preview={bannerBg:""};
+let siteData={bannerBg:"",logo:""};
+const preview={bannerBg:"",logo:""};
 
 function toast(msg){
  const el=document.getElementById("toast");
@@ -290,6 +293,12 @@ function applyBranding(){
   banner.classList.remove("has-bg");
   banner.style.backgroundImage="";
  }
+ const logoImg=document.getElementById("appLogo");
+ const logoFallback=document.getElementById("logoFallback");
+ const logoSrc=preview.logo||siteData.logo||"logo.jpg";
+ logoImg.style.display="block";
+ logoFallback.style.display="none";
+ logoImg.src=logoSrc;
 }
 function updateAdminUI(){
  document.getElementById("adminLoginBox").style.display=token?"none":"block";
@@ -318,120 +327,32 @@ document.getElementById("adminLogoutBtn").onclick=()=>{
  token="";try{sessionStorage.removeItem("es_token")}catch(e){}
  updateAdminUI();toast("Logged out");
 };
-document.getElementById("bannerInput").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(file.size>10*1024*1024)return toast("Image 10 MB se chhoti honi chahiye.");
- toast("Uploading...");
-<script>
-// GitHub Pages config
-const CONFIG={owner:"",repo:""};
-const host=location.hostname;
-const OWNER=CONFIG.owner||(host.endsWith(".github.io")?host.split(".")[0]:"");
-const REPO=CONFIG.repo||(OWNER?(location.pathname.split("/").filter(p=>p&&!p.endsWith(".html"))[0]||host):"");
-const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
-
-let token="";
-try{token=sessionStorage.getItem("es_token")||""}catch(e){}
-let siteData={bannerBg:""};
-const preview={bannerBg:""};
-
-function toast(msg){
- const el=document.getElementById("toast");
- if(!el)return;
- el.textContent=msg;el.style.display="block";
- clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3500);
-}
-const enc=p=>p.split("/").map(encodeURIComponent).join("/");
-const toB64=buf=>{const b=new Uint8Array(buf);let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
-const fromB64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-
-async function gh(url,opts={}){
- const headers={Accept:"application/vnd.github+json"};
- if(token)headers.Authorization="Bearer "+token;
- const r=await fetch(url,{...opts,headers,cache:"no-store"});
- if(!r.ok){const e=new Error("GitHub error "+r.status);e.status=r.status;throw e}
- return r.json();
-}
-async function getFile(path){
- try{return await gh(`${API}/contents/${enc(path)}`)}
- catch(e){if(e.status===404)return null;throw e}
-}
-async function putFile(path,content){
- const old=await getFile(path);
- await gh(`${API}/contents/${enc(path)}`,{method:"PUT",body:JSON.stringify({message:"Update "+path,content,sha:old?old.sha:undefined})});
-}
-async function saveSiteData(change){
- const old=await getFile("data.json");
- const d={...siteData,...(old?JSON.parse(fromB64(old.content)):{})};
- change(d);
- const content=toB64(new TextEncoder().encode(JSON.stringify(d,null,2)));
- await gh(`${API}/contents/data.json`,{method:"PUT",body:JSON.stringify({message:"Update site data",content,sha:old?old.sha:undefined})});
- siteData=d;
-}
-function applyBranding(){
- const banner=document.getElementById("mainBanner");
- if(!banner)return;
- const bg=preview.bannerBg||siteData.bannerBg;
- if(bg){
-  banner.classList.add("has-bg");
-  banner.style.backgroundImage=`linear-gradient(115deg,rgba(25,14,7,.82),rgba(48,26,11,.62),rgba(25,14,7,.45)),url("${bg}")`;
- }else{
-  banner.classList.remove("has-bg");
-  banner.style.backgroundImage="";
- }
-}
-function updateAdminUI(){
- const a=document.getElementById("adminLoginBox"),b=document.getElementById("adminControls");
- if(a)a.style.display=token?"none":"block";
- if(b)b.style.display=token?"block":"none";
-}
-async function loadSiteData(){
- try{const r=await fetch("data.json?t="+Date.now());if(r.ok)siteData={...siteData,...await r.json()}}catch(e){}
- applyBranding();
- updateAdminUI();
-}
-
-const adminLoginBtn=document.getElementById("adminLoginBtn");
-if(adminLoginBtn)adminLoginBtn.onclick=async()=>{
- if(!OWNER)return toast("Admin upload sirf GitHub Pages par kaam karega.");
- const t=document.getElementById("ghToken").value.trim();
- if(!t)return toast("Token paste karo.");
- token=t;
- try{
-  const repo=await gh(API);
-  if(!repo.permissions||!repo.permissions.push)throw new Error("no write access");
-  try{sessionStorage.setItem("es_token",token)}catch(e){}
-  document.getElementById("ghToken").value="";
-  updateAdminUI();toast("Admin logged in ✅");
- }catch(e){token="";toast("Login failed: "+e.message)}
-};
-const adminLogoutBtn=document.getElementById("adminLogoutBtn");
-if(adminLogoutBtn)adminLogoutBtn.onclick=()=>{
- token="";try{sessionStorage.removeItem("es_token")}catch(e){}
- updateAdminUI();toast("Logged out");
-};
-const bannerInput=document.getElementById("bannerInput");
-if(bannerInput)bannerInput.onchange=async e=>{
- const file=e.target.files[0];
+async function uploadAsset(key,file){
  if(!file)return;
  if(file.size>10*1024*1024)return toast("Image 10 MB se chhoti honi chahiye.");
  toast("Uploading...");
  try{
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const path=`assets/bannerBg-${Date.now()}.${ext}`;
+  const path=`assets/${key}-${Date.now()}.${ext}`;
   await putFile(path,toB64(await file.arrayBuffer()));
-  await saveSiteData(d=>d.bannerBg=path);
-  preview.bannerBg=URL.createObjectURL(file);
+  await saveSiteData(d=>d[key]=path);
+  preview[key]=URL.createObjectURL(file);
   applyBranding();
   toast("Saved ✅ 1–2 minute mein sabko dikhega.");
- }catch(err){toast("Upload failed: "+err.message)}
-};
-const removeBannerBtn=document.getElementById("removeBannerBtn");
-if(removeBannerBtn)removeBannerBtn.onclick=async()=>{
+ }catch(e){toast("Upload failed: "+e.message)}
+}
+document.getElementById("bannerInput").onchange=e=>uploadAsset("bannerBg",e.target.files[0]);
+document.getElementById("logoInput").onchange=e=>uploadAsset("logo",e.target.files[0]);
+document.getElementById("removeBannerBtn").onclick=async()=>{
  if(!confirm("Banner background image hata dein?"))return;
  toast("Removing...");
  try{await saveSiteData(d=>d.bannerBg="");delete preview.bannerBg;applyBranding();toast("Banner image removed ✅")}
+ catch(e){toast("Failed: "+e.message)}
+};
+document.getElementById("removeLogoBtn").onclick=async()=>{
+ if(!confirm("Logo reset karein?"))return;
+ toast("Resetting...");
+ try{await saveSiteData(d=>d.logo="");delete preview.logo;applyBranding();toast("Logo reset ✅")}
  catch(e){toast("Failed: "+e.message)}
 };
 
@@ -445,9 +366,8 @@ const explorePosts=[
  ["Vocabulary Habit","Choose five useful words and use each in a sentence."],
  ["Reading Practice","Read a short passage, then explain its main idea in your own words."]
 ];
-let state={bookmarks:[],done:[],last:"",streak:0,lastDay:""};
-try{const s=localStorage.getItem("es-data");if(s)state={...state,...JSON.parse(s)}}catch(e){}
-function save(){try{localStorage.setItem("es-data",JSON.stringify(state))}catch(e){}}
+const state=JSON.parse(localStorage.getItem("es-data")||'{"bookmarks":[],"done":[],"last":"","streak":0,"lastDay":""}');
+function save(){localStorage.setItem("es-data",JSON.stringify(state))}
 function openPage(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("current",x.dataset.page===id));
@@ -511,35 +431,26 @@ function renderProgress(){
  document.getElementById("streak").textContent=state.streak+" days";
  document.getElementById("continueCard").innerHTML=state.last?`<button class="card cardbtn" onclick="showTopic('${safe(state.last)}')"><h3>${safe(state.last)}</h3><p>Continue your last topic</p></button>`:'<div class="card"><p>Open a lesson to start studying.</p></div>'
 }
-
-const themeBtn=document.getElementById("themeBtn");
-if(themeBtn)themeBtn.onclick=()=>{
- document.body.classList.toggle("dark");
- try{localStorage.setItem("es-dark",document.body.classList.contains("dark"))}catch(e){}
+document.getElementById("themeBtn").onclick=()=>{
+ document.body.classList.toggle("dark");localStorage.setItem("es-dark",document.body.classList.contains("dark"))
 };
-try{if(localStorage.getItem("es-dark")==="true")document.body.classList.add("dark")}catch(e){}
-
+if(localStorage.getItem("es-dark")==="true")document.body.classList.add("dark");
 let seconds=0,timer=null;
-const timerBtn=document.getElementById("timerBtn");
-if(timerBtn)timerBtn.onclick=()=>{
- if(timer){clearInterval(timer);timer=null;timerBtn.textContent="Resume timer"}
- else{timerBtn.textContent="Pause timer";timer=setInterval(()=>{seconds++;document.getElementById("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")},1000)}
+document.getElementById("timerBtn").onclick=()=>{
+ const b=document.getElementById("timerBtn");
+ if(timer){clearInterval(timer);timer=null;b.textContent="Resume timer"}
+ else{b.textContent="Pause timer";timer=setInterval(()=>{seconds++;document.getElementById("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")},1000)}
 };
-
-const examDate=document.getElementById("examDate");
-if(examDate)examDate.onchange=e=>{
+document.getElementById("examDate").onchange=e=>{
  const d=e.target.value?Math.ceil((new Date(e.target.value)-new Date())/86400000):null;
  document.getElementById("countdown").textContent=d===null?"":d>=0?`${d} days to go`:"Date has passed"
 };
 function changeText(n){let b=document.body,s=parseFloat(getComputedStyle(b).fontSize);b.style.fontSize=Math.max(13,Math.min(21,s+n))+"px"}
 let zoom=1;function changeZoom(n){zoom=Math.max(.85,Math.min(1.2,zoom+n));document.querySelector(".app").style.zoom=zoom}
-async function shareApp(){if(navigator.share){try{await navigator.share({title:"EnglishSphere",text:"Learn English, one step at a time",url:location.href})}catch(e){}}else toast("Share this page link with your friends.")}
+async function shareApp(){if(navigator.share){try{await navigator.share({title:"EnglishSphere",text:"Learn English, one step at a time",url:location.href})}catch(e){}}else alert("Share this page link with your friends.")}
 let installPrompt;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
-async function installApp(){
- if(installPrompt){installPrompt.prompt();installPrompt=null}
- else toast("Browser ke top-right 3 dots (⋮) menu se 'Add to Home screen' chuno.");
-}
+async function installApp(){if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("Use your browser menu and choose “Add to Home screen”.")}
 function runSearch(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  if(!q)return;
@@ -548,11 +459,8 @@ function runSearch(){
  document.getElementById("popular").innerHTML=matches.length?matches.map(t=>`<button class="card cardbtn" onclick="showTopic('${safe(t)}')"><h3>🔎 ${safe(t)}</h3><p>Search result</p></button>`).join(""):'<div class="card"><p>No matching topics found.</p></div>';
  document.getElementById("popular").scrollIntoView({behavior:"smooth",block:"center"})
 }
-const searchEl=document.getElementById("search");
-if(searchEl)searchEl.addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
 loadSiteData();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
-
 </body>
 </html>
