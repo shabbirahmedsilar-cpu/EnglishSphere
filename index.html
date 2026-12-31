@@ -3,102 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f0e5">
+<meta name="theme-color" content="#f7f1e8">
 <title>EnglishSphere</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f5f0e5;--card:#fffdf8;--teal:#147d78;--ink:#193a39;--muted:#71817b;--line:#e6e1d5}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px Poppins,Arial,sans-serif}
-body.dark{--cream:#172624;--card:#213431;--ink:#edf5ee;--muted:#afc2b9;--line:#3a514c}
-header{padding:28px 18px 18px;background:linear-gradient(#133b3788,#133b3766),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80') center/cover;color:white;border-radius:0 0 28px 28px}
-.brand{font:700 25px Lora,serif;margin:10px 0 22px}.hello{font:700 24px Lora,serif;margin:0 0 14px}
-input,button,select{font:inherit}#search{width:100%;border:0;padding:14px 16px;border-radius:16px;background:white;color:#193a39}
-main{max-width:850px;margin:auto;padding:16px 15px 90px}.banner{height:145px;border-radius:20px;background:url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80') center/cover;margin:4px 0 15px}
-.stats{background:var(--teal);color:white;border-radius:20px;padding:15px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{text-align:center;font-size:11px}.stat strong{display:block;font-size:20px;margin-bottom:3px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 10px}
-h2{font:700 19px Lora,serif;margin:0}.small{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 5px 16px #2333220b}
-.subject{padding:0;overflow:hidden;cursor:pointer}.subject img{width:100%;height:92px;object-fit:cover;display:block}
-.subject div{padding:11px}.subject strong{font-size:13px}
+:root{--cream:#f7f1e8;--card:#fffdf9;--brown:#39271f;--muted:#8c786d;--accent:#895337;--line:#eadfd3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font:14px Poppins,Arial,sans-serif}
+header{max-width:900px;margin:auto;padding:16px 16px 12px}
+.top{display:flex;align-items:center;gap:12px}
+.brand{font:700 23px Lora,serif;flex:1}
+.round{width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--brown);font-size:18px;padding:0}
+.greeting{font:700 24px Lora,serif;margin:18px 0 12px}
+.searchrow{display:flex;gap:8px}
+#search{flex:1;min-width:0;border:1px solid var(--line);padding:13px 16px;border-radius:24px;background:var(--card);color:var(--brown)}
+main{max-width:900px;margin:auto;padding:4px 14px 100px}
+.hero{height:190px;border-radius:22px;background:url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80') center/cover;box-shadow:0 7px 20px #553b2c1a;margin:7px 0 14px}
+.stats{background:#593a2a;color:#fffaf3;border-radius:20px;padding:15px 7px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.stat{text-align:center;font-size:10px}.stat strong{display:block;font-size:19px;margin-bottom:3px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}
+h2{font:700 19px Lora,serif;margin:0}.muted{color:var(--muted);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid #efe6dc;border-radius:19px;box-shadow:0 5px 16px #51362610}
+.tile{padding:0;overflow:hidden;cursor:pointer}
+.tile img{width:100%;height:112px;object-fit:cover;display:block}
+.tilebody{padding:10px 11px 12px}.tile strong{font-size:13px}
+.tilemeta{color:var(--muted);font-size:11px;margin-top:3px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-button{cursor:pointer;border:0;border-radius:12px;padding:9px 12px;background:var(--teal);color:white}
-button.light{background:#e4f0e9;color:#155b56}.dark button.light{background:#314c46;color:white}
-button.icon{background:transparent;color:var(--teal);font-size:19px;padding:4px}
+button{cursor:pointer;border:0;border-radius:20px;padding:10px 14px;background:var(--accent);color:white;font:500 12px Poppins,Arial}
+button.soft{background:#efe5d9;color:var(--brown)}
+button.icon{background:transparent;color:var(--accent);font-size:19px;padding:4px}
+.categoryrow{display:flex;gap:9px;overflow:auto;padding:2px 0 7px;scrollbar-width:none}
+.category{flex:0 0 66px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;cursor:pointer;font-size:10px}
+.category b{display:block;font-size:20px;margin-bottom:3px}
 .list{display:grid;gap:9px}.item{padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .itemtitle{font-weight:600}.item small{display:block;color:var(--muted);margin-top:3px}
-.hidden{display:none!important}.tag{font-size:10px;color:var(--teal);background:#e4f0e9;padding:4px 8px;border-radius:20px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:4}
-.bottom button{background:transparent;color:var(--ink);padding:5px;font-size:11px}.bottom button span{display:block;font-size:17px}
-.bottom .searchbtn{border-radius:50%;background:var(--teal);color:white;width:46px;height:46px;margin-top:-17px;font-size:20px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.hidden{display:none!important}
+.tag{font-size:10px;color:var(--accent);background:#f2e8dd;padding:4px 8px;border-radius:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -5px 18px #553b2c0b}
+.bottom button{background:transparent;color:var(--brown);padding:4px;font-size:10px}
+.bottom button span{display:block;font-size:17px}
+.bottom .searchbtn{border-radius:50%;background:var(--accent);color:white;width:45px;height:45px;margin-top:-16px;font-size:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.overlay{position:fixed;inset:0;background:#21160f88;z-index:8}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,82vw);background:var(--card);z-index:9;padding:22px 16px;box-shadow:8px 0 28px #0002}
+.drawer h2{margin:12px 0 20px}
+.drawer button{display:block;width:100%;text-align:left;margin:8px 0;background:#f2e8dd;color:var(--brown);padding:13px}
+.modal{position:fixed;inset:0;background:#21160f88;display:grid;place-items:center;padding:16px;z-index:10}
 .dialog{background:var(--card);border-radius:20px;padding:18px;width:min(450px,100%);max-height:85vh;overflow:auto}
-.dialog input,.dialog select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);margin:6px 0 12px}
-.reader{position:fixed;inset:0;background:var(--card);z-index:10;display:flex;flex-direction:column}.reader iframe{border:0;flex:1;width:100%}
+.dialog input,.dialog select{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:#fffaf4;color:var(--brown);margin:6px 0 12px}
+.reader{position:fixed;inset:0;background:var(--card);z-index:11;display:flex;flex-direction:column}
+.reader iframe{border:0;flex:1;width:100%}
 .notice{font-size:12px;color:var(--muted);line-height:1.6}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}header{padding-left:max(18px,calc((100% - 820px)/2));padding-right:max(18px,calc((100% - 820px)/2))}}
+@media(min-width:650px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">EnglishSphere</div>
-  <p class="hello">Hello, Student</p>
-  <input id="search" placeholder="Search subjects, notes and tests…" oninput="render()">
+  <div class="top">
+    <button class="round" onclick="menu(true)" aria-label="Open menu">☰</button>
+    <div class="brand">EnglishSphere</div>
+    <button class="round" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+  </div>
+  <div class="greeting">Hello, Student</div>
+  <div class="searchrow">
+    <input id="search" placeholder="Search subjects, notes and tests…" oninput="render()">
+  </div>
 </header>
+
 <main>
-  <div class="banner" aria-label="Scenic picture"></div>
+  <div class="hero" aria-label="Scenic study banner"></div>
+
   <div class="stats">
     <div class="stat"><strong id="days">—</strong>Exam days</div>
     <div class="stat"><strong id="streak">0</strong>Day streak</div>
     <div class="stat"><strong id="goal">0/3</strong>Daily goal</div>
     <div class="stat"><strong id="clock">00:00</strong>Study timer</div>
   </div>
+
   <section id="home">
-    <div class="sectionhead"><h2>Your study folders</h2><button onclick="newFolder()">＋ Folder</button></div>
-    <div id="folders" class="grid"></div>
+    <div class="sectionhead"><h2>Explore</h2><button onclick="newFolder()">＋ Folder</button></div>
+    <div class="categoryrow">
+      <div class="category" onclick="quick('class')"><b>📚</b>RBSE</div>
+      <div class="category" onclick="quick('spoken')"><b>💬</b>Speaking</div>
+      <div class="category" onclick="quick('primary')"><b>🌱</b>Primary</div>
+      <div class="category" onclick="show('saved')"><b>☆</b>Saved</div>
+      <div class="category" onclick="show('timerpage')"><b>◷</b>Timer</div>
+    </div>
+    <div class="sectionhead"><h2>Study folders</h2><span class="muted">Choose a class</span></div>
+    <div id="folders" class="tiles"></div>
   </section>
+
   <section id="content" class="hidden">
-    <div class="sectionhead"><h2 id="folderTitle">Folder</h2><button class="light" onclick="goHome()">Back</button></div>
+    <div class="sectionhead"><h2 id="folderTitle">Folder</h2><button class="soft" onclick="goHome()">Back</button></div>
     <div class="row" style="margin-bottom:12px">
       <button onclick="newFolder(currentId)">＋ Subfolder</button>
-      <button class="light" onclick="addFile()">＋ Add study file</button>
+      <button class="soft" onclick="addFile()">＋ Add study file</button>
     </div>
-    <div id="subfolders" class="grid"></div>
+    <div id="subfolders" class="tiles"></div>
     <div class="sectionhead"><h2>Tests</h2></div><div id="tests" class="list"></div>
     <div class="sectionhead"><h2>Notes</h2></div><div id="notes" class="list"></div>
   </section>
-  <section id="saved" class="hidden"><div class="sectionhead"><h2>Saved items</h2></div><div id="savedlist" class="list"></div></section>
+
+  <section id="saved" class="hidden">
+    <div class="sectionhead"><h2>Saved items</h2></div><div id="savedlist" class="list"></div>
+  </section>
+
   <section id="timerpage" class="hidden">
     <div class="sectionhead"><h2>Study timer</h2></div>
-    <div class="card" style="text-align:center;padding:30px"><div id="bigclock" style="font:700 42px Lora">00:00</div><p class="small">Focus on one study task at a time.</p><button onclick="toggleTimer()" id="timerbutton">Start timer</button><button class="light" onclick="resetTimer()">Reset</button></div>
+    <div class="card" style="text-align:center;padding:28px">
+      <div id="bigclock" style="font:700 42px Lora">00:00</div>
+      <p class="muted">Focus on one study task at a time.</p>
+      <button onclick="toggleTimer()" id="timerbutton">Start timer</button>
+      <button class="soft" onclick="resetTimer()">Reset</button>
+    </div>
   </section>
+
   <section id="admin" class="hidden">
     <div class="sectionhead"><h2>Admin tools</h2></div>
-    <div class="card"><p>Manage folders and add HTML study files on this device.</p><button onclick="newFolder()">＋ Add top-level folder</button> <button class="light" onclick="setExam()">Set exam date</button>
-    <p class="notice">Prototype note: changes and added files are saved only in this browser. This version does not upload to GitHub or sync student progress between devices.</p></div>
+    <div class="card" style="padding:16px">
+      <p>Add folders or HTML study files on this device.</p>
+      <button onclick="newFolder()">＋ Add top-level folder</button>
+      <button class="soft" onclick="setExam()">Set exam date</button>
+      <p class="notice">This prototype saves changes in this browser only. It does not upload or sync files to GitHub.</p>
+    </div>
   </section>
   <footer>Made by Shabbir Ahmed · Version 1.0</footer>
 </main>
+
 <nav class="bottom">
-<button onclick="show('home')"><span>⌂</span>Home</button>
-<button onclick="show('timerpage')"><span>◷</span>Timer</button>
-<button class="searchbtn" onclick="document.querySelector('#search').focus()">⌕</button>
-<button onclick="installApp()"><span>＋</span>Install</button>
-<button onclick="shareApp()"><span>↗</span>Share</button>
+  <button onclick="goHome()"><span>⌂</span>Home</button>
+  <button onclick="show('timerpage')"><span>◷</span>Timer</button>
+  <button class="searchbtn" onclick="document.querySelector('#search').focus()">⌕</button>
+  <button onclick="installApp()"><span>＋</span>Install</button>
+  <button onclick="shareApp()"><span>↗</span>Share</button>
 </nav>
-<div id="modal" class="hidden"></div><div id="reader" class="hidden"></div>
+
+<div id="drawerWrap" class="hidden"></div>
+<div id="modal" class="hidden"></div>
+<div id="reader" class="hidden"></div>
+
 <script>
-const pics=[
-'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=75',
-'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75',
-'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=75',
-'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=75'];
-const defaults=[];
-for(let c=5;c<=12;c++) defaults.push({id:'class'+c,name:'Class '+c,parent:null,pic:pics[c%4]});
-defaults.push({id:'spoken',name:'Spoken English',parent:null,pic:pics[2]},{id:'primary',name:'Primary & Pre-primary',parent:null,pic:pics[0]});
+const photos=[
+ 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=75',
+ 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75',
+ 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=75',
+ 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=75'
+];
+let defaults=[];
+for(let c=5;c<=12;c++){
+ const id='class'+c;
+ defaults.push({id,name:'Class '+c,parent:null,pic:photos[c%4]});
+ ['English','Hindi','Mathematics','Science','Social Science'].forEach((s,i)=>
+   defaults.push({id:id+'-'+i,name:s,parent:id,pic:photos[i%4]}));
+}
+defaults.push({id:'spoken',name:'Spoken English',parent:null,pic:photos[2]});
+defaults.push({id:'primary',name:'Primary & Pre-primary',parent:null,pic:photos[0]});
+
 let folders=JSON.parse(localStorage.getItem('es-folders')||'null')||defaults;
 let files=JSON.parse(localStorage.getItem('es-files')||'[]');
 let saved=JSON.parse(localStorage.getItem('es-saved')||'[]');
@@ -108,52 +170,69 @@ const persist=()=>{localStorage.setItem('es-folders',JSON.stringify(folders));lo
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  const q=document.querySelector('#search').value.toLowerCase();
- document.querySelector('#folders').innerHTML=folders.filter(f=>!f.parent&&f.name.toLowerCase().includes(q)).map(f=>`<article class="card subject" onclick="openFolder('${f.id}')"><img src="${esc(f.pic||pics[0])}"><div><strong>${esc(f.name)}</strong><div class="small">Open folder →</div></div></article>`).join('');
- if(currentId) renderFolder();
- renderSaved();
+ document.querySelector('#folders').innerHTML=folders.filter(f=>!f.parent&&f.name.toLowerCase().includes(q)).map(f=>
+ `<article class="card tile" onclick="openFolder('${f.id}')"><img src="${esc(f.pic||photos[0])}"><div class="tilebody"><strong>${esc(f.name)}</strong><div class="tilemeta">Open folder →</div></div></article>`).join('');
+ if(currentId)renderFolder();renderSaved();
 }
-function openFolder(id){currentId=id;document.querySelector('#home').classList.add('hidden');document.querySelector('#saved').classList.add('hidden');document.querySelector('#content').classList.remove('hidden');document.querySelector('#admin').classList.add('hidden');document.querySelector('#timerpage').classList.add('hidden');renderFolder()}
+function quick(kind){document.querySelector('#search').value='';if(kind==='class'){goHome();return}const f=folders.find(x=>x.id===kind);if(f)openFolder(f.id)}
+function openFolder(id){currentId=id;show('content');renderFolder()}
 function renderFolder(){
  const f=folders.find(x=>x.id===currentId);if(!f)return;
  document.querySelector('#folderTitle').textContent=f.name;
- document.querySelector('#subfolders').innerHTML=folders.filter(x=>x.parent===currentId).map(x=>`<article class="card subject" onclick="openFolder('${x.id}')"><img src="${esc(x.pic||pics[1])}"><div><strong>${esc(x.name)}</strong><div class="small">Open folder →</div></div></article>`).join('');
- const list=files.filter(x=>x.folder===currentId), q=document.querySelector('#search').value.toLowerCase();
+ document.querySelector('#subfolders').innerHTML=folders.filter(x=>x.parent===currentId).map(x=>
+ `<article class="card tile" onclick="openFolder('${x.id}')"><img src="${esc(x.pic||photos[1])}"><div class="tilebody"><strong>${esc(x.name)}</strong><div class="tilemeta">Open folder →</div></div></article>`).join('');
+ const q=document.querySelector('#search').value.toLowerCase();
+ const list=files.filter(x=>x.folder===currentId);
  for(const type of ['tests','notes']){
- const matching=list.filter(x=>x.type===type&&x.name.toLowerCase().includes(q));
- document.querySelector('#'+type).innerHTML=matching.map(x=>`<div class="card item"><div onclick="openFile('${x.id}')" style="cursor:pointer"><span class="itemtitle">${esc(x.name)}</span><small>${type==='tests'?'Practice test':'Study note'}</small></div><div><button class="icon" onclick="markDone('${x.id}')">${done.includes(x.id)?'✓':'○'}</button><button class="icon" onclick="bookmark('${x.id}')">${saved.includes(x.id)?'★':'☆'}</button><button class="icon" onclick="openFile('${x.id}')">›</button></div></div>`).join('')||'<div class="small">No items yet.</div>';
+  const matches=list.filter(x=>x.type===type&&x.name.toLowerCase().includes(q));
+  document.querySelector('#'+type).innerHTML=matches.map(x=>
+  `<div class="card item"><div onclick="openFile('${x.id}')" style="cursor:pointer"><span class="itemtitle">${esc(x.name)}</span><small>${type==='tests'?'Practice test':'Study note'}</small></div><div><button class="icon" onclick="markDone('${x.id}')">${done.includes(x.id)?'✓':'○'}</button><button class="icon" onclick="bookmark('${x.id}')">${saved.includes(x.id)?'★':'☆'}</button><button class="icon" onclick="openFile('${x.id}')">›</button></div></div>`).join('')||'<div class="muted">No items yet.</div>';
  }
 }
-function goHome(){currentId=null;document.querySelector('#content').classList.add('hidden');show('home')}
 function show(id){['home','content','saved','timerpage','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='saved')renderSaved()}
+function goHome(){currentId=null;show('home')}
+function menu(open){
+ const w=document.querySelector('#drawerWrap');
+ w.innerHTML=open?`<div class="overlay" onclick="menu(false)"></div><aside class="drawer"><div class="brand">EnglishSphere</div><h2>Study menu</h2><button onclick="menu(false);goHome()">⌂ &nbsp; Home</button><button onclick="menu(false);show('home');quick('class')">▣ &nbsp; Classes</button><button onclick="menu(false);show('saved')">☆ &nbsp; Saved</button><button onclick="menu(false);show('admin')">⚙ &nbsp; Admin</button><button class="soft" onclick="menu(false)">Close</button></aside>`:'';
+ w.classList.toggle('hidden',!open);
+}
 function newFolder(parent=null){
- modal(`<h2>Add folder</h2><label>Folder name</label><input id="fname" placeholder="For example: English"><label>Folder picture URL (optional)</label><input id="fpic" placeholder="https://…"><div class="row"><button onclick="saveFolder('${parent||''}')">Save folder</button><button class="light" onclick="closeModal()">Cancel</button></div>`)
+ modal(`<h2>Add folder</h2><label>Folder name</label><input id="fname" placeholder="For example: English"><label>Picture URL (optional)</label><input id="fpic" placeholder="https://…"><div class="row"><button onclick="saveFolder('${parent||''}')">Save folder</button><button class="soft" onclick="closeModal()">Cancel</button></div>`)
 }
-function saveFolder(parent){let name=document.querySelector('#fname').value.trim();if(!name)return alert('Enter a folder name.');folders.push({id:'f'+Date.now(),name,parent:parent||null,pic:document.querySelector('#fpic').value.trim()||pics[1]});persist();closeModal();render()}
+function saveFolder(parent){
+ const name=document.querySelector('#fname').value.trim();if(!name)return alert('Enter a folder name.');
+ folders.push({id:'f'+Date.now(),name,parent:parent||null,pic:document.querySelector('#fpic').value.trim()||photos[1]});
+ persist();closeModal();render();
+}
 function addFile(){
- modal(`<h2>Add study file</h2><label>Title</label><input id="filetitle" placeholder="Chapter 1"><label>Section</label><select id="filetype"><option value="notes">Notes</option><option value="tests">Tests</option></select><label>Choose HTML file</label><input type="file" id="fileinput" accept=".html,text/html"><p class="notice">HTML file is saved in this browser only.</p><button onclick="saveFile()">Add file</button> <button class="light" onclick="closeModal()">Cancel</button>`)
+ modal(`<h2>Add study file</h2><label>Title</label><input id="filetitle" placeholder="Chapter 1"><label>Section</label><select id="filetype"><option value="notes">Notes</option><option value="tests">Tests</option></select><label>Choose HTML file</label><input type="file" id="fileinput" accept=".html,text/html"><p class="notice">The file stays in this browser in this prototype.</p><button onclick="saveFile()">Add file</button> <button class="soft" onclick="closeModal()">Cancel</button>`)
 }
-function saveFile(){const f=document.querySelector('#fileinput').files[0],name=document.querySelector('#filetitle').value.trim()||(f&&f.name.replace(/\.html$/i,''));if(!name)return alert('Enter a title or choose a file.');const reader=new FileReader();reader.onload=()=>{files.push({id:'d'+Date.now(),folder:currentId,name,type:document.querySelector('#filetype').value,html:reader.result||`<h1>${esc(name)}</h1>`});persist();closeModal();renderFolder()};if(f)reader.readAsText(f);else{files.push({id:'d'+Date.now(),folder:currentId,name,type:document.querySelector('#filetype').value,html:`<h1>${esc(name)}</h1><p>Add lesson content in an HTML file.</p>`});persist();closeModal();renderFolder()}}
-function openFile(id){const x=files.find(f=>f.id===id);if(!x)return;document.querySelector('#reader').classList.remove('hidden');document.querySelector('#reader').innerHTML=`<div class="row" style="padding:12px"><strong>${esc(x.name)}</strong><button onclick="closeReader()">Close</button></div><iframe sandbox="allow-same-origin" srcdoc="${esc(x.html)}"></iframe>`}
+function saveFile(){
+ const f=document.querySelector('#fileinput').files[0],name=document.querySelector('#filetitle').value.trim()||(f&&f.name.replace(/\.html$/i,''));
+ if(!name)return alert('Enter a title or choose a file.');
+ const add=html=>{files.push({id:'d'+Date.now(),folder:currentId,name,type:document.querySelector('#filetype').value,html});persist();closeModal();renderFolder()};
+ if(f){const r=new FileReader();r.onload=()=>add(r.result);r.readAsText(f)}else add(`<h1>${esc(name)}</h1><p>Add lesson content in an HTML file.</p>`);
+}
+function openFile(id){
+ const x=files.find(f=>f.id===id);if(!x)return;
+ const r=document.querySelector('#reader');r.classList.remove('hidden');
+ r.innerHTML=`<div class="row" style="padding:12px"><strong>${esc(x.name)}</strong><button onclick="closeReader()">Close</button></div><iframe sandbox="allow-same-origin" srcdoc="${esc(x.html)}"></iframe>`;
+}
 function closeReader(){document.querySelector('#reader').classList.add('hidden')}
 function modal(html){const m=document.querySelector('#modal');m.innerHTML=`<div class="modal"><div class="dialog">${html}</div></div>`;m.classList.remove('hidden')}
 function closeModal(){document.querySelector('#modal').classList.add('hidden')}
 function bookmark(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();render()}
-function markDone(id){if(!done.includes(id)){done.push(id);persist();document.querySelector('#goal').textContent=Math.min(done.length,3)+'/3'}renderFolder()}
-function renderSaved(){const items=saved.map(id=>files.find(x=>x.id===id)).filter(Boolean);document.querySelector('#savedlist').innerHTML=items.map(x=>`<div class="card item" onclick="openFile('${x.id}')">${esc(x.name)} <span class="tag">${x.type}</span></div>`).join('')||'<div class="small">No bookmarks yet.</div>'}
+function markDone(id){if(!done.includes(id)){done.push(id);persist()}document.querySelector('#goal').textContent=Math.min(done.length,3)+'/3';renderFolder()}
+function renderSaved(){const a=saved.map(id=>files.find(x=>x.id===id)).filter(Boolean);document.querySelector('#savedlist').innerHTML=a.map(x=>`<div class="card item" onclick="openFile('${x.id}')">${esc(x.name)} <span class="tag">${x.type}</span></div>`).join('')||'<div class="muted">No bookmarks yet.</div>'}
 function setExam(){const d=prompt('Enter exam date (YYYY-MM-DD):');if(d){localStorage.setItem('es-exam',d);updateDays()}}
 function updateDays(){const d=localStorage.getItem('es-exam');document.querySelector('#days').textContent=d?Math.max(0,Math.ceil((new Date(d)-new Date())/86400000)):'—'}
 function toggleTimer(){running=!running;document.querySelector('#timerbutton').textContent=running?'Pause timer':'Start timer';if(running)tick=setInterval(()=>{seconds++;updateClock()},1000);else clearInterval(tick)}
 function resetTimer(){running=false;clearInterval(tick);seconds=0;updateClock();document.querySelector('#timerbutton').textContent='Start timer'}
-function updateClock(){let t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');document.querySelector('#clock').textContent=t;document.querySelector('#bigclock').textContent=t}
-function shareApp(){navigator.share?navigator.share({title:'EnglishSphere',url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('Link copied.'))}
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('Use your browser menu and choose “Add to Home screen”.')}
+function updateClock(){const t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');document.querySelector('#clock').textContent=t;document.querySelector('#bigclock').textContent=t}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('es-dark',document.body.classList.contains('dark'))}
+function shareApp(){if(navigator.share)navigator.share({title:'EnglishSphere',url:location.href});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert('Link copied.'))}
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('Open your browser menu and choose “Add to Home screen”.')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-document.querySelectorAll('.bottom button')[0].onclick=()=>{currentId=null;show('home')};
-document.querySelectorAll('.bottom button')[1].onclick=()=>show('timerpage');
-document.querySelectorAll('.bottom button')[3].onclick=installApp;
-document.querySelectorAll('.bottom button')[4].onclick=shareApp;
-document.querySelector('.brand').ondblclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('es-dark',document.body.classList.contains('dark'))};
-document.querySelector('footer').onclick=()=>show('admin');
 if(localStorage.getItem('es-dark')==='true')document.body.classList.add('dark');
 document.querySelector('#streak').textContent=localStorage.getItem('es-streak')||'0';
 updateDays();render();
