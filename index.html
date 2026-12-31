@@ -80,7 +80,7 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
 <div class="app">
 <header>
   <div class="brand">
-    <img id="appLogo" class="logo" src="logo.jpg" alt="EnglishSphere logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+    <img id="appLogo" class="logo" src="assets/logo-1798741199686.jpg" alt="EnglishSphere logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
     <svg id="logoFallback" class="logo" viewBox="0 0 40 40" role="img" aria-label="EnglishSphere logo" style="display:none;background:transparent">
       <circle cx="20" cy="20" r="19" fill="#6c431c"/>
       <path d="M11 10h18v4H15v5h12v4H15v5h14v4H11z" fill="#f4d994"/>
@@ -213,10 +213,6 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
       <input id="bannerInput" type="file" accept="image/*">
       <button class="pill danger" id="removeBannerBtn" style="margin-top:6px">Remove banner image</button>
 
-      <label for="logoInput" style="margin-top:14px">App logo image</label>
-      <input id="logoInput" type="file" accept="image/*">
-      <button class="pill danger" id="removeLogoBtn" style="margin-top:6px">Reset default logo</button>
-
       <div style="margin-top:14px">
         <button class="pill" id="adminLogoutBtn">Logout</button>
       </div>
@@ -342,14 +338,13 @@ async function uploadAsset(key,file){
  }catch(e){toast("Upload failed: "+e.message)}
 }
 document.getElementById("bannerInput").onchange=e=>uploadAsset("bannerBg",e.target.files[0]);
-document.getElementById("logoInput").onchange=e=>uploadAsset("logo",e.target.files[0]);
 document.getElementById("removeBannerBtn").onclick=async()=>{
  if(!confirm("Banner background image hata dein?"))return;
  toast("Removing...");
  try{await saveSiteData(d=>d.bannerBg="");delete preview.bannerBg;applyBranding();toast("Banner image removed ✅")}
  catch(e){toast("Failed: "+e.message)}
 };
-document.getElementById("removeLogoBtn").onclick=async()=>{
+
  if(!confirm("Logo reset karein?"))return;
  toast("Resetting...");
  try{await saveSiteData(d=>d.logo="");delete preview.logo;applyBranding();toast("Logo reset ✅")}
