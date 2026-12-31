@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f0e1">
+<link rel="manifest" href="manifest.json">
 <title>EnglishSphere</title>
 <style>
 :root{
@@ -202,7 +203,7 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   <div class="card admin" style="margin-top:14px">
     <h3>🔒 Admin panel</h3>
     <div id="adminLoginBox">
-      <p class="small">Banner background aur logo upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
+      <p class="small">Banner background upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
       <label for="ghToken">GitHub Token</label>
       <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
       <button class="cta" id="adminLoginBtn">Admin login</button>
@@ -244,11 +245,12 @@ const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 
 let token="";
 try{token=sessionStorage.getItem("es_token")||""}catch(e){}
-let siteData={bannerBg:"",logo:""};
-const preview={bannerBg:"",logo:""};
+let siteData={bannerBg:""};
+const preview={bannerBg:""};
 
 function toast(msg){
  const el=document.getElementById("toast");
+ if(!el)return;
  el.textContent=msg;el.style.display="block";
  clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3500);
 }
@@ -281,6 +283,7 @@ async function saveSiteData(change){
 }
 function applyBranding(){
  const banner=document.getElementById("mainBanner");
+ if(!banner)return;
  const bg=preview.bannerBg||siteData.bannerBg;
  if(bg){
   banner.classList.add("has-bg");
@@ -289,12 +292,6 @@ function applyBranding(){
   banner.classList.remove("has-bg");
   banner.style.backgroundImage="";
  }
- const logoImg=document.getElementById("appLogo");
- const logoFallback=document.getElementById("logoFallback");
- const logoSrc=preview.logo||siteData.logo||"logo.jpg";
- logoImg.style.display="block";
- logoFallback.style.display="none";
- logoImg.src=logoSrc;
 }
 function updateAdminUI(){
  document.getElementById("adminLoginBox").style.display=token?"none":"block";
@@ -345,12 +342,6 @@ document.getElementById("removeBannerBtn").onclick=async()=>{
  catch(e){toast("Failed: "+e.message)}
 };
 
- if(!confirm("Logo reset karein?"))return;
- toast("Resetting...");
- try{await saveSiteData(d=>d.logo="");delete preview.logo;applyBranding();toast("Logo reset ✅")}
- catch(e){toast("Failed: "+e.message)}
-};
-
 /* ---------- app logic ---------- */
 const classNums=[5,6,7,8,9,10,11,12];
 const subjects=["English","Mathematics","Science","Social Science","Hindi"];
@@ -361,8 +352,9 @@ const explorePosts=[
  ["Vocabulary Habit","Choose five useful words and use each in a sentence."],
  ["Reading Practice","Read a short passage, then explain its main idea in your own words."]
 ];
-const state=JSON.parse(localStorage.getItem("es-data")||'{"bookmarks":[],"done":[],"last":"","streak":0,"lastDay":""}');
-function save(){localStorage.setItem("es-data",JSON.stringify(state))}
+let state={bookmarks:[],done:[],last:"",streak:0,lastDay:""};
+try{const s=localStorage.getItem("es-data");if(s)state={...state,...JSON.parse(s)}}catch(e){}
+function save(){try{localStorage.setItem("es-data",JSON.stringify(state))}catch(e){}}
 function openPage(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("current",x.dataset.page===id));
@@ -427,9 +419,10 @@ function renderProgress(){
  document.getElementById("continueCard").innerHTML=state.last?`<button class="card cardbtn" onclick="showTopic('${safe(state.last)}')"><h3>${safe(state.last)}</h3><p>Continue your last topic</p></button>`:'<div class="card"><p>Open a lesson to start studying.</p></div>'
 }
 document.getElementById("themeBtn").onclick=()=>{
- document.body.classList.toggle("dark");localStorage.setItem("es-dark",document.body.classList.contains("dark"))
+ document.body.classList.toggle("dark");
+ try{localStorage.setItem("es-dark",document.body.classList.contains("dark"))}catch(e){}
 };
-if(localStorage.getItem("es-dark")==="true")document.body.classList.add("dark");
+try{if(localStorage.getItem("es-dark")==="true")document.body.classList.add("dark")}catch(e){}
 let seconds=0,timer=null;
 document.getElementById("timerBtn").onclick=()=>{
  const b=document.getElementById("timerBtn");
@@ -456,6 +449,7 @@ function runSearch(){
 }
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
 loadSiteData();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
 </html>
