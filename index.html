@@ -365,3 +365,89 @@ classCards("classGrid","openClass");classCards("grammarGrid","openGrammar");
 const topics=[["🔠","Nouns"],["✍️","Simple Present Tense"],["📝","Weekly English Test"]];
 document.getElementById("popular").innerHTML=topics.map(([e,t])=>`<button class="card cardbtn topic" onclick="showTopic('${t}')"><div class="emoji">${e}</div><h3>${t}</h3><p class="small">Learn, practise and check your progress.</p></button>`).join("");
 document.getElementById("speakingGrid").innerHTML=speakingTopics.map(t=>`<button class="card cardbtn" onclick="showTopic('${t}')"
+{t}')"><div class="emoji">${e}</div><h3>${t}</h3><p class="small">Learn, practise and check your progress.</p></button>`).join("");
+document.getElementById("speakingGrid").innerHTML=speakingTopics.map(t=>`<button class="card cardbtn" onclick="showTopic('${t}')"><h3>💬 ${t}</h3><p>Spoken English practice</p></button>`).join("");
+document.getElementById("exploreGrid").innerHTML=explorePosts.map(([title,body])=>`<article class="card"><span class="tag">${title}</span><p style="margin-top:9px">${body}</p></article>`).join("");
+function openClass(n){
+ state.last=`Class ${n}`;save();
+ document.getElementById("folderTitle").textContent=`Class ${n}`;
+ document.getElementById("folderSub").textContent="Choose a subject, then open Notes or Tests.";
+ document.getElementById("subjectGrid").innerHTML=subjects.map(s=>`<button class="card cardbtn" onclick="openSubject('Class ${n} — ${s}')"><h3>📁 ${s}</h3><p>Notes and Tests</p></button>`).join("");
+ openPage("folder")
+}
+function openGrammar(n){
+ document.getElementById("folderTitle").textContent=`Class ${n} Grammar`;
+ document.getElementById("folderSub").textContent="Grammar topics and practice for this class.";
+ document.getElementById("subjectGrid").innerHTML=["Grammar Notes","Grammar Tests","Practice Worksheets"].map(x=>`<button class="card cardbtn" onclick="showTopic('${x} — Class ${n}')"><h3>📖 ${x}</h3><p>Class ${n}</p></button>`).join("");
+ openPage("folder")
+}
+function showFolder(name){
+ document.getElementById("folderTitle").textContent=name;
+ document.getElementById("folderSub").textContent="Choose Notes or Tests.";
+ document.getElementById("subjectGrid").innerHTML=["Notes","Tests"].map(x=>`<button class="card cardbtn" onclick="showTopic('${name} ${x}')"><h3>📂 ${x}</h3><p>${name}</p></button>`).join("");
+ openPage("folder")
+}
+function openSubject(name){
+ document.getElementById("contentTitle").textContent=name;
+ document.getElementById("contentList").innerHTML=["Notes","Tests"].map(x=>lessonCard(`${name} — ${x}`)).join("");
+ openPage("content")
+}
+function safe(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll("'","&#39;")}
+function lessonCard(title){
+ let done=state.done.includes(title),saved=state.bookmarks.includes(title),q=safe(title);
+ return `<article class="card item"><div class="grow"><h3>${q}</h3><p>Sample lesson · Opens inside EnglishSphere</p></div><button aria-label="Bookmark" onclick="toggleSave('${q}')">${saved?"★":"☆"}</button><button aria-label="Mark done" onclick="toggleDone('${q}')">${done?"✓":"○"}</button></article>`
+}
+function showTopic(title){
+ state.last=title;save();document.getElementById("contentTitle").textContent=title;
+ document.getElementById("contentList").innerHTML=lessonCard(title);openPage("content")
+}
+function toggleSave(t){
+ state.bookmarks=state.bookmarks.includes(t)?state.bookmarks.filter(x=>x!==t):[...state.bookmarks,t];
+ save();renderSaved();if(document.getElementById("content").classList.contains("active"))document.getElementById("contentList").innerHTML=lessonCard(t)
+}
+function toggleDone(t){
+ if(!state.done.includes(t))state.done.push(t);
+ const today=new Date().toDateString();
+ if(state.lastDay!==today){state.streak=state.lastDay?state.streak+1:1;state.lastDay=today}
+ save();document.getElementById("contentList").innerHTML=lessonCard(t);renderProgress()
+}
+function renderSaved(){document.getElementById("savedList").innerHTML=state.bookmarks.length?state.bookmarks.map(lessonCard).join(""):'<div class="card"><p>No bookmarks yet.</p></div>'}
+function renderProgress(){
+ document.getElementById("doneCount").textContent=state.done.length;
+ document.getElementById("streak").textContent=state.streak+" days";
+ document.getElementById("continueCard").innerHTML=state.last?`<button class="card cardbtn" onclick="showTopic('${safe(state.last)}')"><h3>${safe(state.last)}</h3><p>Continue your last topic</p></button>`:'<div class="card"><p>Open a lesson to start studying.</p></div>'
+}
+document.getElementById("themeBtn").onclick=()=>{
+ document.body.classList.toggle("dark");localStorage.setItem("es-dark",document.body.classList.contains("dark"))
+};
+if(localStorage.getItem("es-dark")==="true")document.body.classList.add("dark");
+let seconds=0,timer=null;
+document.getElementById("timerBtn").onclick=()=>{
+ const b=document.getElementById("timerBtn");
+ if(timer){clearInterval(timer);timer=null;b.textContent="Resume timer"}
+ else{b.textContent="Pause timer";timer=setInterval(()=>{seconds++;document.getElementById("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")},1000)}
+};
+document.getElementById("examDate").onchange=e=>{
+ const d=e.target.value?Math.ceil((new Date(e.target.value)-new Date())/86400000):null;
+ document.getElementById("countdown").textContent=d===null?"":d>=0?`${d} days to go`:"Date has passed"
+};
+function changeText(n){let b=document.body,s=parseFloat(getComputedStyle(b).fontSize);b.style.fontSize=Math.max(13,Math.min(21,s+n))+"px"}
+let zoom=1;function changeZoom(n){zoom=Math.max(.85,Math.min(1.2,zoom+n));document.querySelector(".app").style.zoom=zoom}
+async function shareApp(){if(navigator.share){try{await navigator.share({title:"EnglishSphere",text:"Learn English, one step at a time",url:location.href})}catch(e){}}else alert("Share this page link with your friends.")}
+let installPrompt;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
+async function installApp(){if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("Use your browser menu and choose “Add to Home screen”.")}
+function runSearch(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ if(!q)return;
+ const all=[...subjects,...speakingTopics,...explorePosts.map(x=>x[0]),"Nouns","Simple Present Tense","Weekly English Test","Grammar","Notes","Tests"];
+ const matches=all.filter(x=>x.toLowerCase().includes(q));
+ document.getElementById("popular").innerHTML=matches.length?matches.map(t=>`<button class="card cardbtn" onclick="showTopic('${safe(t)}')"><h3>🔎 ${safe(t)}</h3><p>Search result</p></button>`).join(""):'<div class="card"><p>No matching topics found.</p></div>';
+ document.getElementById("popular").scrollIntoView({behavior:"smooth",block:"center"})
+}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+loadSiteData();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
