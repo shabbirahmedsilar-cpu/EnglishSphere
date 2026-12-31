@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#70452f">
+  <meta name="description" content="RBSE Classes 5–12 ke liye English notes, grammar, test formats aur spoken-English practice.">
   <title>EnglishSphere — Learn English</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+
   <style>
     :root {
       --cream: #f8f3eb;
@@ -67,6 +74,8 @@
 
     .admin-btn { background: #eee3d7; color: var(--brown); }
     .admin-btn.active { background: var(--sage); color: white; }
+    .install-btn { background: var(--sage); color: white; }
+    .install-btn[hidden] { display: none; }
 
     .hero {
       position: relative;
@@ -191,6 +200,7 @@
 
     .item h3 { margin: 5px 0 7px; font-size: 17px; }
     .item p { margin: 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
+
     .badge {
       display: inline-block;
       border-radius: 20px;
@@ -203,7 +213,6 @@
 
     .delete-btn { align-self: flex-start; padding: 7px 10px; color: #8c3b32; background: #fae9e5; }
     .empty { padding: 24px; text-align: center; color: var(--muted); background: var(--paper); border-radius: 16px; }
-
     footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 12px; }
 
     @media (max-width: 600px) {
@@ -212,21 +221,27 @@
       .categories { grid-template-columns: repeat(2, 1fr); }
       .form-grid { grid-template-columns: 1fr; }
       header { align-items: flex-start; }
-      .admin-btn { padding: 9px 11px; }
+      .admin-btn, .install-btn { padding: 9px 11px; }
+      .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     }
   </style>
 </head>
+
 <body>
   <main class="app">
     <header>
       <div class="brand">
-        <div class="logo">Aa</div>
+        <div class="logo" aria-hidden="true">Aa</div>
         <div>
           <h1>EnglishSphere</h1>
           <p class="tagline">Learn English. Speak with confidence.</p>
         </div>
       </div>
-      <button id="adminToggle" class="admin-btn" type="button">Teacher Admin</button>
+
+      <div class="header-actions">
+        <button id="installButton" class="install-btn" type="button" hidden>Install App</button>
+        <button id="adminToggle" class="admin-btn" type="button">Teacher Admin</button>
+      </div>
     </header>
 
     <section class="hero">
@@ -241,10 +256,10 @@
     </div>
 
     <nav class="categories" aria-label="Learning sections">
-      <button class="category selected" data-type="All"><span>📚</span>All</button>
-      <button class="category" data-type="Note"><span>📝</span>Notes</button>
-      <button class="category" data-type="Test Format"><span>📋</span>Test Formats</button>
-      <button class="category" data-type="Practice"><span>💬</span>Practice</button>
+      <button class="category selected" data-type="All" type="button"><span>📚</span>All</button>
+      <button class="category" data-type="Note" type="button"><span>📝</span>Notes</button>
+      <button class="category" data-type="Test Format" type="button"><span>📋</span>Test Formats</button>
+      <button class="category" data-type="Practice" type="button"><span>💬</span>Practice</button>
     </nav>
 
     <section id="adminPanel" class="admin-panel">
@@ -276,6 +291,7 @@
     const adminPanel = document.getElementById("adminPanel");
     const adminToggle = document.getElementById("adminToggle");
     const listTitle = document.getElementById("listTitle");
+    const installButton = document.getElementById("installButton");
 
     for (let grade = 5; grade <= 12; grade++) {
       const option = document.createElement("option");
@@ -286,14 +302,21 @@
 
     const starterItems = [
       { id: 1, grade: 5, type: "Note", title: "Nouns", content: "A noun names a person, place, animal, or thing. Examples: teacher, school, dog, book." },
-      { id: 2, grade: 5, type: "Test Format", title: "Sample English Test", content: "Reading: 10 marks\\nGrammar: 15 marks\\nWriting: 15 marks\\nVocabulary: 10 marks" },
+      { id: 2, grade: 5, type: "Test Format", title: "Sample English Test", content: "Reading: 10 marks\nGrammar: 15 marks\nWriting: 15 marks\nVocabulary: 10 marks" },
       { id: 3, grade: 5, type: "Practice", title: "Speak about yourself", content: "Practice introducing yourself: your name, class, favourite subject, and hobby." },
       { id: 4, grade: 6, type: "Note", title: "Simple Present Tense", content: "Use the simple present for habits and general facts. Example: She reads every day." }
     ];
 
-    let materials = JSON.parse(localStorage.getItem("englishSphereMaterials") || "null") || starterItems;
+    let materials;
+    try {
+      materials = JSON.parse(localStorage.getItem("englishSphereMaterials")) || starterItems;
+    } catch {
+      materials = starterItems;
+    }
+
     let activeType = "All";
     let isAdmin = false;
+    let installPromptEvent = null;
 
     function saveMaterials() {
       localStorage.setItem("englishSphereMaterials", JSON.stringify(materials));
@@ -396,6 +419,37 @@
       document.querySelector('[data-type="All"]').classList.add("selected");
       render();
     });
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPromptEvent = event;
+      installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!installPromptEvent) {
+        alert("Install option is not available yet. Try your browser menu and choose 'Install app' or 'Add to Home screen'.");
+        return;
+      }
+
+      installPromptEvent.prompt();
+      await installPromptEvent.userChoice;
+      installPromptEvent = null;
+      installButton.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+      installPromptEvent = null;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.error("Service worker registration failed:", error);
+        });
+      });
+    }
 
     render();
   </script>
