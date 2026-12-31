@@ -1,457 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#70452f">
-  <meta name="description" content="RBSE Classes 5–12 ke liye English notes, grammar, test formats aur spoken-English practice.">
-  <title>EnglishSphere — Learn English</title>
-
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
-
-  <style>
-    :root {
-      --cream: #f8f3eb;
-      --paper: #fffdf9;
-      --brown: #3d2921;
-      --muted: #806e62;
-      --coffee: #70452f;
-      --caramel: #bd7948;
-      --sage: #72836a;
-      --line: #eadfd2;
-      --shadow: 0 10px 28px rgba(61, 41, 33, .08);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--brown);
-      background: var(--cream);
-      font-family: "Trebuchet MS", Arial, sans-serif;
-    }
-
-    .app {
-      width: min(100% - 28px, 980px);
-      margin: 0 auto;
-      padding: 22px 0 40px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo {
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
-      color: white;
-      background: var(--coffee);
-      font-size: 23px;
-    }
-
-    h1 { font-size: 23px; margin: 0; letter-spacing: -.5px; }
-    .tagline { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-
-    button, select, input, textarea { font: inherit; }
-
-    button {
-      border: 0;
-      cursor: pointer;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-weight: 700;
-    }
-
-    .admin-btn { background: #eee3d7; color: var(--brown); }
-    .admin-btn.active { background: var(--sage); color: white; }
-    .install-btn { background: var(--sage); color: white; }
-    .install-btn[hidden] { display: none; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 28px;
-      border-radius: 22px;
-      color: white;
-      background:
-        radial-gradient(circle at 84% 20%, rgba(228,177,119,.45), transparent 28%),
-        linear-gradient(120deg, #3b2922, #71452e);
-      box-shadow: var(--shadow);
-    }
-
-    .hero::after {
-      content: "Aa";
-      position: absolute;
-      right: 28px;
-      bottom: -25px;
-      font-family: Georgia, serif;
-      font-weight: bold;
-      font-size: 116px;
-      color: rgba(255,255,255,.10);
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: #f1c99f;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .hero h2 { margin: 0; max-width: 570px; font: 700 30px Georgia, serif; }
-    .hero p { max-width: 510px; line-height: 1.5; color: #f4e8dd; }
-
-    .class-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 22px 0 16px;
-    }
-
-    select {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--brown);
-      background: var(--paper);
-    }
-
-    .class-label { font-weight: 700; }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 16px 0 25px;
-    }
-
-    .category {
-      padding: 16px 10px;
-      text-align: center;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      color: var(--brown);
-      box-shadow: 0 4px 12px rgba(61,41,33,.03);
-    }
-
-    .category span { display: block; font-size: 23px; margin-bottom: 7px; }
-    .category.selected { border-color: var(--caramel); background: #fff7ed; }
-
-    .section-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 0 12px;
-    }
-
-    .section-title h2 { margin: 0; font: 700 22px Georgia, serif; }
-    .section-title small { color: var(--muted); }
-
-    .admin-panel {
-      display: none;
-      margin: 18px 0;
-      padding: 18px;
-      border: 1px dashed var(--caramel);
-      border-radius: 18px;
-      background: #fff8ef;
-    }
-
-    .admin-panel.show { display: block; }
-    .admin-panel h3 { margin: 0 0 12px; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .admin-panel input, .admin-panel select, .admin-panel textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--brown);
-    }
-
-    .admin-panel textarea { min-height: 88px; resize: vertical; margin-top: 10px; }
-    .add-btn { margin-top: 10px; background: var(--sage); color: white; }
-
-    #items { display: grid; gap: 12px; }
-
-    .item {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 17px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(61,41,33,.03);
-    }
-
-    .item h3 { margin: 5px 0 7px; font-size: 17px; }
-    .item p { margin: 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
-
-    .badge {
-      display: inline-block;
-      border-radius: 20px;
-      padding: 5px 9px;
-      color: var(--coffee);
-      background: #f1e6d9;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .delete-btn { align-self: flex-start; padding: 7px 10px; color: #8c3b32; background: #fae9e5; }
-    .empty { padding: 24px; text-align: center; color: var(--muted); background: var(--paper); border-radius: 16px; }
-    footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 12px; }
-
-    @media (max-width: 600px) {
-      .hero { padding: 22px; }
-      .hero h2 { font-size: 25px; }
-      .categories { grid-template-columns: repeat(2, 1fr); }
-      .form-grid { grid-template-columns: 1fr; }
-      header { align-items: flex-start; }
-      .admin-btn, .install-btn { padding: 9px 11px; }
-      .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e5">
+<title>EnglishSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f0e5;--card:#fffdf8;--teal:#147d78;--ink:#193a39;--muted:#71817b;--line:#e6e1d5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px Poppins,Arial,sans-serif}
+body.dark{--cream:#172624;--card:#213431;--ink:#edf5ee;--muted:#afc2b9;--line:#3a514c}
+header{padding:28px 18px 18px;background:linear-gradient(#133b3788,#133b3766),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80') center/cover;color:white;border-radius:0 0 28px 28px}
+.brand{font:700 25px Lora,serif;margin:10px 0 22px}.hello{font:700 24px Lora,serif;margin:0 0 14px}
+input,button,select{font:inherit}#search{width:100%;border:0;padding:14px 16px;border-radius:16px;background:white;color:#193a39}
+main{max-width:850px;margin:auto;padding:16px 15px 90px}.banner{height:145px;border-radius:20px;background:url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80') center/cover;margin:4px 0 15px}
+.stats{background:var(--teal);color:white;border-radius:20px;padding:15px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{text-align:center;font-size:11px}.stat strong{display:block;font-size:20px;margin-bottom:3px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 10px}
+h2{font:700 19px Lora,serif;margin:0}.small{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 5px 16px #2333220b}
+.subject{padding:0;overflow:hidden;cursor:pointer}.subject img{width:100%;height:92px;object-fit:cover;display:block}
+.subject div{padding:11px}.subject strong{font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button{cursor:pointer;border:0;border-radius:12px;padding:9px 12px;background:var(--teal);color:white}
+button.light{background:#e4f0e9;color:#155b56}.dark button.light{background:#314c46;color:white}
+button.icon{background:transparent;color:var(--teal);font-size:19px;padding:4px}
+.list{display:grid;gap:9px}.item{padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.itemtitle{font-weight:600}.item small{display:block;color:var(--muted);margin-top:3px}
+.hidden{display:none!important}.tag{font-size:10px;color:var(--teal);background:#e4f0e9;padding:4px 8px;border-radius:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:4}
+.bottom button{background:transparent;color:var(--ink);padding:5px;font-size:11px}.bottom button span{display:block;font-size:17px}
+.bottom .searchbtn{border-radius:50%;background:var(--teal);color:white;width:46px;height:46px;margin-top:-17px;font-size:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.dialog{background:var(--card);border-radius:20px;padding:18px;width:min(450px,100%);max-height:85vh;overflow:auto}
+.dialog input,.dialog select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);margin:6px 0 12px}
+.reader{position:fixed;inset:0;background:var(--card);z-index:10;display:flex;flex-direction:column}.reader iframe{border:0;flex:1;width:100%}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}header{padding-left:max(18px,calc((100% - 820px)/2));padding-right:max(18px,calc((100% - 820px)/2))}}
+</style>
 </head>
-
 <body>
-  <main class="app">
-    <header>
-      <div class="brand">
-        <div class="logo" aria-hidden="true">Aa</div>
-        <div>
-          <h1>EnglishSphere</h1>
-          <p class="tagline">Learn English. Speak with confidence.</p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button id="installButton" class="install-btn" type="button" hidden>Install App</button>
-        <button id="adminToggle" class="admin-btn" type="button">Teacher Admin</button>
-      </div>
-    </header>
-
-    <section class="hero">
-      <p class="eyebrow">Your English learning space</p>
-      <h2>Small steps. Strong English.</h2>
-      <p>Explore class-wise notes, test formats, grammar practice, and spoken-English activities.</p>
-    </section>
-
-    <div class="class-row">
-      <span class="class-label">Choose class</span>
-      <select id="classSelect" aria-label="Choose class"></select>
+<header>
+  <div class="brand">EnglishSphere</div>
+  <p class="hello">Hello, Student</p>
+  <input id="search" placeholder="Search subjects, notes and tests…" oninput="render()">
+</header>
+<main>
+  <div class="banner" aria-label="Scenic picture"></div>
+  <div class="stats">
+    <div class="stat"><strong id="days">—</strong>Exam days</div>
+    <div class="stat"><strong id="streak">0</strong>Day streak</div>
+    <div class="stat"><strong id="goal">0/3</strong>Daily goal</div>
+    <div class="stat"><strong id="clock">00:00</strong>Study timer</div>
+  </div>
+  <section id="home">
+    <div class="sectionhead"><h2>Your study folders</h2><button onclick="newFolder()">＋ Folder</button></div>
+    <div id="folders" class="grid"></div>
+  </section>
+  <section id="content" class="hidden">
+    <div class="sectionhead"><h2 id="folderTitle">Folder</h2><button class="light" onclick="goHome()">Back</button></div>
+    <div class="row" style="margin-bottom:12px">
+      <button onclick="newFolder(currentId)">＋ Subfolder</button>
+      <button class="light" onclick="addFile()">＋ Add study file</button>
     </div>
-
-    <nav class="categories" aria-label="Learning sections">
-      <button class="category selected" data-type="All" type="button"><span>📚</span>All</button>
-      <button class="category" data-type="Note" type="button"><span>📝</span>Notes</button>
-      <button class="category" data-type="Test Format" type="button"><span>📋</span>Test Formats</button>
-      <button class="category" data-type="Practice" type="button"><span>💬</span>Practice</button>
-    </nav>
-
-    <section id="adminPanel" class="admin-panel">
-      <h3>Add class material</h3>
-      <div class="form-grid">
-        <input id="titleInput" placeholder="Title (e.g. Nouns)" maxlength="80">
-        <select id="typeInput" aria-label="Material type">
-          <option>Note</option>
-          <option>Test Format</option>
-          <option>Practice</option>
-        </select>
-      </div>
-      <textarea id="contentInput" placeholder="Write the note, test format, or speaking activity..."></textarea>
-      <button id="addButton" class="add-btn" type="button">Add to selected class</button>
-    </section>
-
-    <div class="section-title">
-      <h2 id="listTitle">Class 5 materials</h2>
-      <small>English • RBSE</small>
-    </div>
-    <section id="items"></section>
-
-    <footer>EnglishSphere · English learning for Classes 5–12</footer>
-  </main>
-
-  <script>
-    const classSelect = document.getElementById("classSelect");
-    const itemsBox = document.getElementById("items");
-    const adminPanel = document.getElementById("adminPanel");
-    const adminToggle = document.getElementById("adminToggle");
-    const listTitle = document.getElementById("listTitle");
-    const installButton = document.getElementById("installButton");
-
-    for (let grade = 5; grade <= 12; grade++) {
-      const option = document.createElement("option");
-      option.value = grade;
-      option.textContent = `Class ${grade}`;
-      classSelect.appendChild(option);
-    }
-
-    const starterItems = [
-      { id: 1, grade: 5, type: "Note", title: "Nouns", content: "A noun names a person, place, animal, or thing. Examples: teacher, school, dog, book." },
-      { id: 2, grade: 5, type: "Test Format", title: "Sample English Test", content: "Reading: 10 marks\nGrammar: 15 marks\nWriting: 15 marks\nVocabulary: 10 marks" },
-      { id: 3, grade: 5, type: "Practice", title: "Speak about yourself", content: "Practice introducing yourself: your name, class, favourite subject, and hobby." },
-      { id: 4, grade: 6, type: "Note", title: "Simple Present Tense", content: "Use the simple present for habits and general facts. Example: She reads every day." }
-    ];
-
-    let materials;
-    try {
-      materials = JSON.parse(localStorage.getItem("englishSphereMaterials")) || starterItems;
-    } catch {
-      materials = starterItems;
-    }
-
-    let activeType = "All";
-    let isAdmin = false;
-    let installPromptEvent = null;
-
-    function saveMaterials() {
-      localStorage.setItem("englishSphereMaterials", JSON.stringify(materials));
-    }
-
-    function render() {
-      const grade = Number(classSelect.value);
-      listTitle.textContent = `Class ${grade} materials`;
-      itemsBox.replaceChildren();
-
-      const visible = materials.filter(item =>
-        item.grade === grade && (activeType === "All" || item.type === activeType)
-      );
-
-      if (!visible.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "No materials here yet. The teacher can add some in Admin Mode.";
-        itemsBox.appendChild(empty);
-        return;
-      }
-
-      visible.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "item";
-
-        const text = document.createElement("div");
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = item.type;
-
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-
-        const content = document.createElement("p");
-        content.textContent = item.content;
-
-        text.append(badge, title, content);
-        card.appendChild(text);
-
-        if (isAdmin) {
-          const del = document.createElement("button");
-          del.className = "delete-btn";
-          del.type = "button";
-          del.textContent = "Delete";
-          del.addEventListener("click", () => {
-            materials = materials.filter(material => material.id !== item.id);
-            saveMaterials();
-            render();
-          });
-          card.appendChild(del);
-        }
-
-        itemsBox.appendChild(card);
-      });
-    }
-
-    classSelect.addEventListener("change", render);
-
-    document.querySelectorAll(".category").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelector(".category.selected")?.classList.remove("selected");
-        button.classList.add("selected");
-        activeType = button.dataset.type;
-        render();
-      });
-    });
-
-    adminToggle.addEventListener("click", () => {
-      isAdmin = !isAdmin;
-      adminPanel.classList.toggle("show", isAdmin);
-      adminToggle.classList.toggle("active", isAdmin);
-      adminToggle.textContent = isAdmin ? "Exit Admin Mode" : "Teacher Admin";
-      render();
-    });
-
-    document.getElementById("addButton").addEventListener("click", () => {
-      const title = document.getElementById("titleInput").value.trim();
-      const content = document.getElementById("contentInput").value.trim();
-      const type = document.getElementById("typeInput").value;
-
-      if (!title || !content) {
-        alert("Please enter both a title and content.");
-        return;
-      }
-
-      materials.push({
-        id: Date.now(),
-        grade: Number(classSelect.value),
-        type,
-        title,
-        content
-      });
-
-      saveMaterials();
-      document.getElementById("titleInput").value = "";
-      document.getElementById("contentInput").value = "";
-      activeType = "All";
-      document.querySelector(".category.selected")?.classList.remove("selected");
-      document.querySelector('[data-type="All"]').classList.add("selected");
-      render();
-    });
-
-    window.addEventListener("beforeinstallprompt", event => {
-      event.preventDefault();
-      installPromptEvent = event;
-      installButton.hidden = false;
-    });
-
-    installButton.addEventListener("click", async () => {
-      if (!installPromptEvent) {
-        alert("Install option is not available yet. Try your browser menu and choose 'Install app' or 'Add to Home screen'.");
-        return;
-      }
-
-      installPromptEvent.prompt();
-      await installPromptEvent.userChoice;
-      installPromptEvent = null;
-      installButton.hidden = true;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      installButton.hidden = true;
-      installPromptEvent = null;
-    });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(error => {
-          console.error("Service worker registration failed:", error);
-        });
-      });
-    }
-
-    render();
-  </script>
+    <div id="subfolders" class="grid"></div>
+    <div class="sectionhead"><h2>Tests</h2></div><div id="tests" class="list"></div>
+    <div class="sectionhead"><h2>Notes</h2></div><div id="notes" class="list"></div>
+  </section>
+  <section id="saved" class="hidden"><div class="sectionhead"><h2>Saved items</h2></div><div id="savedlist" class="list"></div></section>
+  <section id="timerpage" class="hidden">
+    <div class="sectionhead"><h2>Study timer</h2></div>
+    <div class="card" style="text-align:center;padding:30px"><div id="bigclock" style="font:700 42px Lora">00:00</div><p class="small">Focus on one study task at a time.</p><button onclick="toggleTimer()" id="timerbutton">Start timer</button><button class="light" onclick="resetTimer()">Reset</button></div>
+  </section>
+  <section id="admin" class="hidden">
+    <div class="sectionhead"><h2>Admin tools</h2></div>
+    <div class="card"><p>Manage folders and add HTML study files on this device.</p><button onclick="newFolder()">＋ Add top-level folder</button> <button class="light" onclick="setExam()">Set exam date</button>
+    <p class="notice">Prototype note: changes and added files are saved only in this browser. This version does not upload to GitHub or sync student progress between devices.</p></div>
+  </section>
+  <footer>Made by Shabbir Ahmed · Version 1.0</footer>
+</main>
+<nav class="bottom">
+<button onclick="show('home')"><span>⌂</span>Home</button>
+<button onclick="show('timerpage')"><span>◷</span>Timer</button>
+<button class="searchbtn" onclick="document.querySelector('#search').focus()">⌕</button>
+<button onclick="installApp()"><span>＋</span>Install</button>
+<button onclick="shareApp()"><span>↗</span>Share</button>
+</nav>
+<div id="modal" class="hidden"></div><div id="reader" class="hidden"></div>
+<script>
+const pics=[
+'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=75',
+'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75',
+'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=75',
+'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=75'];
+const defaults=[];
+for(let c=5;c<=12;c++) defaults.push({id:'class'+c,name:'Class '+c,parent:null,pic:pics[c%4]});
+defaults.push({id:'spoken',name:'Spoken English',parent:null,pic:pics[2]},{id:'primary',name:'Primary & Pre-primary',parent:null,pic:pics[0]});
+let folders=JSON.parse(localStorage.getItem('es-folders')||'null')||defaults;
+let files=JSON.parse(localStorage.getItem('es-files')||'[]');
+let saved=JSON.parse(localStorage.getItem('es-saved')||'[]');
+let done=JSON.parse(localStorage.getItem('es-done')||'[]');
+let currentId=null,seconds=0,running=false,tick=null,deferredPrompt=null;
+const persist=()=>{localStorage.setItem('es-folders',JSON.stringify(folders));localStorage.setItem('es-files',JSON.stringify(files));localStorage.setItem('es-saved',JSON.stringify(saved));localStorage.setItem('es-done',JSON.stringify(done))};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=document.querySelector('#search').value.toLowerCase();
+ document.querySelector('#folders').innerHTML=folders.filter(f=>!f.parent&&f.name.toLowerCase().includes(q)).map(f=>`<article class="card subject" onclick="openFolder('${f.id}')"><img src="${esc(f.pic||pics[0])}"><div><strong>${esc(f.name)}</strong><div class="small">Open folder →</div></div></article>`).join('');
+ if(currentId) renderFolder();
+ renderSaved();
+}
+function openFolder(id){currentId=id;document.querySelector('#home').classList.add('hidden');document.querySelector('#saved').classList.add('hidden');document.querySelector('#content').classList.remove('hidden');document.querySelector('#admin').classList.add('hidden');document.querySelector('#timerpage').classList.add('hidden');renderFolder()}
+function renderFolder(){
+ const f=folders.find(x=>x.id===currentId);if(!f)return;
+ document.querySelector('#folderTitle').textContent=f.name;
+ document.querySelector('#subfolders').innerHTML=folders.filter(x=>x.parent===currentId).map(x=>`<article class="card subject" onclick="openFolder('${x.id}')"><img src="${esc(x.pic||pics[1])}"><div><strong>${esc(x.name)}</strong><div class="small">Open folder →</div></div></article>`).join('');
+ const list=files.filter(x=>x.folder===currentId), q=document.querySelector('#search').value.toLowerCase();
+ for(const type of ['tests','notes']){
+ const matching=list.filter(x=>x.type===type&&x.name.toLowerCase().includes(q));
+ document.querySelector('#'+type).innerHTML=matching.map(x=>`<div class="card item"><div onclick="openFile('${x.id}')" style="cursor:pointer"><span class="itemtitle">${esc(x.name)}</span><small>${type==='tests'?'Practice test':'Study note'}</small></div><div><button class="icon" onclick="markDone('${x.id}')">${done.includes(x.id)?'✓':'○'}</button><button class="icon" onclick="bookmark('${x.id}')">${saved.includes(x.id)?'★':'☆'}</button><button class="icon" onclick="openFile('${x.id}')">›</button></div></div>`).join('')||'<div class="small">No items yet.</div>';
+ }
+}
+function goHome(){currentId=null;document.querySelector('#content').classList.add('hidden');show('home')}
+function show(id){['home','content','saved','timerpage','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='saved')renderSaved()}
+function newFolder(parent=null){
+ modal(`<h2>Add folder</h2><label>Folder name</label><input id="fname" placeholder="For example: English"><label>Folder picture URL (optional)</label><input id="fpic" placeholder="https://…"><div class="row"><button onclick="saveFolder('${parent||''}')">Save folder</button><button class="light" onclick="closeModal()">Cancel</button></div>`)
+}
+function saveFolder(parent){let name=document.querySelector('#fname').value.trim();if(!name)return alert('Enter a folder name.');folders.push({id:'f'+Date.now(),name,parent:parent||null,pic:document.querySelector('#fpic').value.trim()||pics[1]});persist();closeModal();render()}
+function addFile(){
+ modal(`<h2>Add study file</h2><label>Title</label><input id="filetitle" placeholder="Chapter 1"><label>Section</label><select id="filetype"><option value="notes">Notes</option><option value="tests">Tests</option></select><label>Choose HTML file</label><input type="file" id="fileinput" accept=".html,text/html"><p class="notice">HTML file is saved in this browser only.</p><button onclick="saveFile()">Add file</button> <button class="light" onclick="closeModal()">Cancel</button>`)
+}
+function saveFile(){const f=document.querySelector('#fileinput').files[0],name=document.querySelector('#filetitle').value.trim()||(f&&f.name.replace(/\.html$/i,''));if(!name)return alert('Enter a title or choose a file.');const reader=new FileReader();reader.onload=()=>{files.push({id:'d'+Date.now(),folder:currentId,name,type:document.querySelector('#filetype').value,html:reader.result||`<h1>${esc(name)}</h1>`});persist();closeModal();renderFolder()};if(f)reader.readAsText(f);else{files.push({id:'d'+Date.now(),folder:currentId,name,type:document.querySelector('#filetype').value,html:`<h1>${esc(name)}</h1><p>Add lesson content in an HTML file.</p>`});persist();closeModal();renderFolder()}}
+function openFile(id){const x=files.find(f=>f.id===id);if(!x)return;document.querySelector('#reader').classList.remove('hidden');document.querySelector('#reader').innerHTML=`<div class="row" style="padding:12px"><strong>${esc(x.name)}</strong><button onclick="closeReader()">Close</button></div><iframe sandbox="allow-same-origin" srcdoc="${esc(x.html)}"></iframe>`}
+function closeReader(){document.querySelector('#reader').classList.add('hidden')}
+function modal(html){const m=document.querySelector('#modal');m.innerHTML=`<div class="modal"><div class="dialog">${html}</div></div>`;m.classList.remove('hidden')}
+function closeModal(){document.querySelector('#modal').classList.add('hidden')}
+function bookmark(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();render()}
+function markDone(id){if(!done.includes(id)){done.push(id);persist();document.querySelector('#goal').textContent=Math.min(done.length,3)+'/3'}renderFolder()}
+function renderSaved(){const items=saved.map(id=>files.find(x=>x.id===id)).filter(Boolean);document.querySelector('#savedlist').innerHTML=items.map(x=>`<div class="card item" onclick="openFile('${x.id}')">${esc(x.name)} <span class="tag">${x.type}</span></div>`).join('')||'<div class="small">No bookmarks yet.</div>'}
+function setExam(){const d=prompt('Enter exam date (YYYY-MM-DD):');if(d){localStorage.setItem('es-exam',d);updateDays()}}
+function updateDays(){const d=localStorage.getItem('es-exam');document.querySelector('#days').textContent=d?Math.max(0,Math.ceil((new Date(d)-new Date())/86400000)):'—'}
+function toggleTimer(){running=!running;document.querySelector('#timerbutton').textContent=running?'Pause timer':'Start timer';if(running)tick=setInterval(()=>{seconds++;updateClock()},1000);else clearInterval(tick)}
+function resetTimer(){running=false;clearInterval(tick);seconds=0;updateClock();document.querySelector('#timerbutton').textContent='Start timer'}
+function updateClock(){let t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');document.querySelector('#clock').textContent=t;document.querySelector('#bigclock').textContent=t}
+function shareApp(){navigator.share?navigator.share({title:'EnglishSphere',url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('Link copied.'))}
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('Use your browser menu and choose “Add to Home screen”.')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+document.querySelectorAll('.bottom button')[0].onclick=()=>{currentId=null;show('home')};
+document.querySelectorAll('.bottom button')[1].onclick=()=>show('timerpage');
+document.querySelectorAll('.bottom button')[3].onclick=installApp;
+document.querySelectorAll('.bottom button')[4].onclick=shareApp;
+document.querySelector('.brand').ondblclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('es-dark',document.body.classList.contains('dark'))};
+document.querySelector('footer').onclick=()=>show('admin');
+if(localStorage.getItem('es-dark')==='true')document.body.classList.add('dark');
+document.querySelector('#streak').textContent=localStorage.getItem('es-streak')||'0';
+updateDays();render();
+</script>
 </body>
 </html>
