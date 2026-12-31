@@ -464,58 +464,6 @@ function runSearch(){
 }
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
 loadSiteData();
-/* ---------- PWA Install Setup ---------- */
-(function initPWA() {
-  const url = location.origin + location.pathname;
-  const scope = url.replace(/[^/]*$/, "");
-  const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#613915"/><text x="50%" y="56%" font-size="290" font-family="Georgia,serif" font-weight="bold" fill="#f4d994" text-anchor="middle" dominant-baseline="middle">E</text></svg>`;
-
-  function setManifest(icon192, icon512) {
-    const manifest = {
-      name: "EnglishSphere",
-      short_name: "EnglishSphere",
-      start_url: url,
-      scope: scope,
-      display: "standalone",
-      background_color: "#f8f0e1",
-      theme_color: "#613915",
-      icons: [
-        { src: icon192, sizes: "192x192", type: "image/png" },
-        { src: icon512, sizes: "512x512", type: "image/png" },
-        { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-      ]
-    };
-    const mHref = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
-    for (const [rel, href] of [["manifest", mHref], ["apple-touch-icon", icon512], ["icon", icon192]]) {
-      const l = document.createElement("link");
-      l.rel = rel;
-      l.href = href;
-      document.head.appendChild(l);
-    }
-  }
-
-  function makeIcons(src, isFallback) {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      const draw = size => {
-        const c = document.createElement("canvas");
-        c.width = c.height = size;
-        const ctx = c.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, size, size);
-        ctx.drawImage(img, 0, 0, size, size);
-        return c.toDataURL("image/png");
-      };
-      setManifest(draw(192), draw(512));
-    };
-    img.onerror = () => {
-      if (!isFallback) makeIcons("data:image/svg+xml," + encodeURIComponent(fallbackSvg), true);
-    };
-    img.src = src;
-  }
-
-  makeIcons((typeof siteData !== "undefined" && siteData.logo) ? siteData.logo : "logo.jpg", false);
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
