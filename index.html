@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px Georgia,"Times New Roman",serif}
-button,input{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .app{max-width:720px;margin:auto;padding:18px 16px calc(94px + env(safe-area-inset-bottom))}
 header{height:46px;display:flex;align-items:center;justify-content:space-between}
@@ -59,10 +59,12 @@ button.card{color:var(--ink)}
 .item{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .item .grow{flex:1;min-width:0}.item p{font-size:12px}
 .item button{border:0;background:transparent;font-size:20px}
+.reading-body{white-space:pre-wrap;line-height:1.7;font-size:15px;color:var(--ink);margin-top:10px}
 .banner-note{border-left:4px solid var(--gold)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tool label,.admin label{display:block;font-size:12px;color:var(--muted);margin:9px 0 5px}
-.tool input,.admin input{width:100%;max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:8px}
+.tool input,.admin input,.admin select,.admin textarea{width:100%;max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:8px}
+.admin textarea{min-height:130px;resize:vertical;line-height:1.5}
 .pill{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 11px}
 .danger{color:#b33030;border-color:#e4b4b4}
 .bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);
@@ -114,11 +116,11 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   </div>
   <div class="row"><h2>Popular Topics</h2><button class="back" onclick="openPage('explore')">View all →</button></div>
   <div class="cards3" id="popular"></div>
-  <h2>Your English journey</h2>
-  <div class="hero" style="min-height:145px">
-    <h2>Better English. Brighter future.</h2>
-    <p>Pick a lesson and keep your learning streak going.</p>
-    <button class="cta" onclick="openPage('practice')">Start learning →</button>
+  <h2>Reading Zone</h2>
+  <div class="hero" id="journeyBanner" style="min-height:145px">
+    <h2>Read more. Understand better.</h2>
+    <p>Explore short stories, unseen passages and daily reading practice.</p>
+    <button class="cta" onclick="openPage('reading')">Start reading →</button>
   </div>
   <h2>Notice board</h2>
   <div class="card banner-note"><h3>Welcome to EnglishSphere</h3><p>Study updates and announcements will appear here.</p></div>
@@ -145,6 +147,28 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   <button class="back" onclick="openPage('home')">← Home</button>
   <h1>Spoken English</h1><p class="subtitle">Communication skills, practice ideas and short lessons.</p>
   <div class="grid" id="speakingGrid"></div>
+</section>
+
+<section class="page" id="reading">
+  <button class="back" onclick="openPage('home')">← Home</button>
+  <h1>Reading Zone</h1><p class="subtitle">Improve comprehension, speed and vocabulary.</p>
+  <div class="grid" id="readingGrid"></div>
+</section>
+
+<section class="page" id="readingList">
+  <button class="back" onclick="openPage('reading')">← Reading Zone</button>
+  <h1 id="readingListTitle">Reading</h1><p class="subtitle">Tap a paragraph to read it.</p>
+  <div id="readingItems"></div>
+</section>
+
+<section class="page" id="readingView">
+  <button class="back" onclick="openPage('readingList')">← Back</button>
+  <h1 id="readingViewTitle">Paragraph</h1>
+  <p class="subtitle" id="readingViewCat"></p>
+  <article class="card">
+    <div id="readingViewBody" class="reading-body"></div>
+  </article>
+  <div class="row" style="margin-top:12px" id="readingViewActions"></div>
 </section>
 
 <section class="page" id="explore">
@@ -203,18 +227,38 @@ body.dark{--bg:#211a14;--paper:#2c2219;--card:#34291f;--ink:#f8ead5;--muted:#c2a
   <div class="card admin" style="margin-top:14px">
     <h3>🔒 Admin panel</h3>
     <div id="adminLoginBox">
-      <p class="small">Banner background upload karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
+      <p class="small">Banner ya reading paragraph add karne ke liye GitHub token daalein. Token sirf is tab mein rahega.</p>
       <label for="ghToken">GitHub Token</label>
       <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
       <button class="cta" id="adminLoginBtn">Admin login</button>
     </div>
     <div id="adminControls" style="display:none">
       <p class="small" style="margin-bottom:8px">Admin logged in ✅</p>
-      <label for="bannerInput">Home banner background image</label>
-      <input id="bannerInput" type="file" accept="image/*">
-      <button class="pill danger" id="removeBannerBtn" style="margin-top:6px">Remove banner image</button>
 
-      <div style="margin-top:14px">
+      <h3 style="margin-top:12px">🖼️ Banners</h3>
+      <label for="bannerInput">Top banner background image</label>
+      <input id="bannerInput" type="file" accept="image/*">
+      <button class="pill danger" id="removeBannerBtn" style="margin-top:6px;margin-bottom:12px">Remove top banner image</button>
+
+      <label for="journeyInput">Reading Zone banner image</label>
+      <input id="journeyInput" type="file" accept="image/*">
+      <button class="pill danger" id="removeJourneyBtn" style="margin-top:6px;margin-bottom:16px">Remove reading banner image</button>
+
+      <h3 style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">📖 Add Reading Paragraph</h3>
+      <label for="paraCat">Category</label>
+      <select id="paraCat">
+        <option value="Short Stories">Short Stories</option>
+        <option value="Unseen Passages">Unseen Passages</option>
+        <option value="Daily Reading">Daily Reading</option>
+        <option value="Moral Stories">Moral Stories</option>
+      </select>
+      <label for="paraTitle">Title</label>
+      <input id="paraTitle" type="text" placeholder="e.g. The Honest Woodcutter">
+      <label for="paraBody">Paragraph / Content</label>
+      <textarea id="paraBody" placeholder="Yahan poora reading paragraph likho ya paste karo..."></textarea>
+      <button class="cta" id="addParaBtn">Publish paragraph</button>
+
+      <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
         <button class="pill" id="adminLogoutBtn">Logout</button>
       </div>
     </div>
@@ -245,8 +289,9 @@ const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 
 let token="";
 try{token=sessionStorage.getItem("es_token")||""}catch(e){}
-let siteData={bannerBg:""};
-const preview={bannerBg:""};
+let siteData={bannerBg:"",journeyBg:"",readings:[]};
+const preview={bannerBg:"",journeyBg:""};
+let activeReadingCat="";
 
 function toast(msg){
  const el=document.getElementById("toast");
@@ -276,6 +321,7 @@ async function putFile(path,content){
 async function saveSiteData(change){
  const old=await getFile("data.json");
  const d={...siteData,...(old?JSON.parse(fromB64(old.content)):{})};
+ if(!Array.isArray(d.readings))d.readings=[];
  change(d);
  const content=toB64(new TextEncoder().encode(JSON.stringify(d,null,2)));
  await gh(`${API}/contents/data.json`,{method:"PUT",body:JSON.stringify({message:"Update site data",content,sha:old?old.sha:undefined})});
@@ -283,22 +329,42 @@ async function saveSiteData(change){
 }
 function applyBranding(){
  const banner=document.getElementById("mainBanner");
- if(!banner)return;
- const bg=preview.bannerBg||siteData.bannerBg;
- if(bg){
-  banner.classList.add("has-bg");
-  banner.style.backgroundImage=`linear-gradient(115deg,rgba(25,14,7,.82),rgba(48,26,11,.62),rgba(25,14,7,.45)),url("${bg}")`;
- }else{
-  banner.classList.remove("has-bg");
-  banner.style.backgroundImage="";
+ if(banner){
+  const bg=preview.bannerBg||siteData.bannerBg;
+  if(bg){
+   banner.classList.add("has-bg");
+   banner.style.backgroundImage=`linear-gradient(115deg,rgba(25,14,7,.82),rgba(48,26,11,.62),rgba(25,14,7,.45)),url("${bg}")`;
+  }else{
+   banner.classList.remove("has-bg");
+   banner.style.backgroundImage="";
+  }
+ }
+ const journey=document.getElementById("journeyBanner");
+ if(journey){
+  const jBg=preview.journeyBg||siteData.journeyBg;
+  if(jBg){
+   journey.classList.add("has-bg");
+   journey.style.backgroundImage=`linear-gradient(115deg,rgba(25,14,7,.82),rgba(48,26,11,.62),rgba(25,14,7,.45)),url("${jBg}")`;
+  }else{
+   journey.classList.remove("has-bg");
+   journey.style.backgroundImage="";
+  }
  }
 }
 function updateAdminUI(){
  document.getElementById("adminLoginBox").style.display=token?"none":"block";
  document.getElementById("adminControls").style.display=token?"block":"none";
+ if(activeReadingCat)openReadingCategory(activeReadingCat);
 }
 async function loadSiteData(){
- try{const r=await fetch("data.json?t="+Date.now());if(r.ok)siteData={...siteData,...await r.json()}}catch(e){}
+ try{
+  const r=await fetch("data.json?t="+Date.now());
+  if(r.ok){
+   const d=await r.json();
+   siteData={...siteData,...d};
+   if(!Array.isArray(siteData.readings))siteData.readings=[];
+  }
+ }catch(e){}
  applyBranding();
  updateAdminUI();
 }
@@ -335,17 +401,56 @@ async function uploadAsset(key,file){
  }catch(e){toast("Upload failed: "+e.message)}
 }
 document.getElementById("bannerInput").onchange=e=>uploadAsset("bannerBg",e.target.files[0]);
+document.getElementById("journeyInput").onchange=e=>uploadAsset("journeyBg",e.target.files[0]);
+
 document.getElementById("removeBannerBtn").onclick=async()=>{
- if(!confirm("Banner background image hata dein?"))return;
+ if(!confirm("Top banner image hata dein?"))return;
  toast("Removing...");
- try{await saveSiteData(d=>d.bannerBg="");delete preview.bannerBg;applyBranding();toast("Banner image removed ✅")}
+ try{await saveSiteData(d=>d.bannerBg="");delete preview.bannerBg;applyBranding();toast("Top banner removed ✅")}
  catch(e){toast("Failed: "+e.message)}
 };
+document.getElementById("removeJourneyBtn").onclick=async()=>{
+ if(!confirm("Reading banner image hata dein?"))return;
+ toast("Removing...");
+ try{await saveSiteData(d=>d.journeyBg="");delete preview.journeyBg;applyBranding();toast("Reading banner removed ✅")}
+ catch(e){toast("Failed: "+e.message)}
+};
+
+document.getElementById("addParaBtn").onclick=async()=>{
+ const category=document.getElementById("paraCat").value;
+ const title=document.getElementById("paraTitle").value.trim();
+ const body=document.getElementById("paraBody").value.trim();
+ if(!title||!body)return toast("Title aur Paragraph dono likho.");
+ toast("Publishing...");
+ try{
+  const item={id:"r_"+Date.now(),category,title,body,date:new Date().toLocaleDateString("en-IN")};
+  await saveSiteData(d=>{d.readings.unshift(item)});
+  document.getElementById("paraTitle").value="";
+  document.getElementById("paraBody").value="";
+  toast("Paragraph published ✅");
+ }catch(e){toast("Failed: "+e.message)}
+};
+
+async function deleteReading(id){
+ if(!confirm("Is paragraph ko delete karein?"))return;
+ toast("Deleting...");
+ try{
+  await saveSiteData(d=>{d.readings=d.readings.filter(x=>x.id!==id)});
+  openReadingCategory(activeReadingCat);
+  toast("Paragraph deleted ✅");
+ }catch(e){toast("Failed: "+e.message)}
+}
 
 /* ---------- app logic ---------- */
 const classNums=[5,6,7,8,9,10,11,12];
 const subjects=["English","Mathematics","Science","Social Science","Hindi"];
 const speakingTopics=["Introducing yourself","Everyday conversations","Asking for help politely","Speaking with confidence"];
+const readingTopics=[
+ ["📖","Short Stories","Simple & interesting stories"],
+ ["📄","Unseen Passages","Exam-style reading practice"],
+ ["📰","Daily Reading","Short paragraphs for habit"],
+ ["✨","Moral Stories","Read and learn new words"]
+];
 const explorePosts=[
  ["Grammar Tip","Learn one tense at a time. Write three examples and read them aloud."],
  ["Speaking Idea","Describe your day in five simple English sentences."],
@@ -368,7 +473,54 @@ classCards("classGrid","openClass");classCards("grammarGrid","openGrammar");
 const topics=[["🔠","Nouns"],["✍️","Simple Present Tense"],["📝","Weekly English Test"]];
 document.getElementById("popular").innerHTML=topics.map(([e,t])=>`<button class="card cardbtn topic" onclick="showTopic('${t}')"><div class="emoji">${e}</div><h3>${t}</h3><p class="small">Learn, practise and check your progress.</p></button>`).join("");
 document.getElementById("speakingGrid").innerHTML=speakingTopics.map(t=>`<button class="card cardbtn" onclick="showTopic('${t}')"><h3>💬 ${t}</h3><p>Spoken English practice</p></button>`).join("");
+document.getElementById("readingGrid").innerHTML=readingTopics.map(([e,t,d])=>`<button class="card cardbtn" onclick="openReadingCategory('${t}')"><h3>${e} ${t}</h3><p>${d}</p></button>`).join("");
 document.getElementById("exploreGrid").innerHTML=explorePosts.map(([title,body])=>`<article class="card"><span class="tag">${title}</span><p style="margin-top:9px">${body}</p></article>`).join("");
+
+function openReadingCategory(cat){
+ activeReadingCat=cat;
+ document.getElementById("readingListTitle").textContent=cat;
+ const items=(siteData.readings||[]).filter(x=>x.category===cat);
+ const el=document.getElementById("readingItems");
+ if(!items.length){
+  el.innerHTML='<div class="card"><p>Abhi is category mein koi paragraph add nahi hua hai.</p></div>';
+ }else{
+  el.innerHTML=items.map(item=>`
+   <article class="card item">
+     <div class="grow" style="cursor:pointer" onclick="openReadingItem('${safe(item.id)}')">
+       <h3>${safe(item.title)}</h3>
+       <p>${safe(item.body.slice(0,85))}${item.body.length>85?"…":""}</p>
+     </div>
+     ${token?`<button aria-label="Delete" onclick="deleteReading('${safe(item.id)}')" title="Delete">🗑</button>`:""}
+   </article>`).join("");
+ }
+ openPage("readingList");
+}
+
+function openReadingItem(id){
+ const item=(siteData.readings||[]).find(x=>x.id===id);
+ if(!item)return;
+ state.last=item.title;save();
+ document.getElementById("readingViewTitle").textContent=item.title;
+ document.getElementById("readingViewCat").textContent=item.category+(item.date?" · "+item.date:"");
+ document.getElementById("readingViewBody").textContent=item.body;
+ const done=state.done.includes(item.title),saved=state.bookmarks.includes(item.title),q=safe(item.title);
+ document.getElementById("readingViewActions").innerHTML=`
+   <button class="pill" onclick="toggleSaveReading('${safe(item.id)}')">${saved?"★ Bookmarked":"☆ Bookmark"}</button>
+   <button class="pill" onclick="toggleDoneReading('${safe(item.id)}')">${done?"✓ Completed":"○ Mark done"}</button>`;
+ openPage("readingView");
+}
+function toggleSaveReading(id){
+ const item=(siteData.readings||[]).find(x=>x.id===id);if(!item)return;
+ toggleSave(item.title);openReadingItem(id);
+}
+function toggleDoneReading(id){
+ const item=(siteData.readings||[]).find(x=>x.id===id);if(!item)return;
+ if(!state.done.includes(item.title))state.done.push(item.title);
+ const today=new Date().toDateString();
+ if(state.lastDay!==today){state.streak=state.lastDay?state.streak+1:1;state.lastDay=today}
+ save();renderProgress();openReadingItem(id);
+}
+
 function openClass(n){
  state.last=`Class ${n}`;save();
  document.getElementById("folderTitle").textContent=`Class ${n}`;
@@ -393,7 +545,7 @@ function openSubject(name){
  document.getElementById("contentList").innerHTML=["Notes","Tests"].map(x=>lessonCard(`${name} — ${x}`)).join("");
  openPage("content")
 }
-function safe(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll("'","&#39;")}
+function safe(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll("'","&#39;")}
 function lessonCard(title){
  let done=state.done.includes(title),saved=state.bookmarks.includes(title),q=safe(title);
  return `<article class="card item"><div class="grow"><h3>${q}</h3><p>Sample lesson · Opens inside EnglishSphere</p></div><button aria-label="Bookmark" onclick="toggleSave('${q}')">${saved?"★":"☆"}</button><button aria-label="Mark done" onclick="toggleDone('${q}')">${done?"✓":"○"}</button></article>`
@@ -442,9 +594,14 @@ async function installApp(){if(installPrompt){installPrompt.prompt();installProm
 function runSearch(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  if(!q)return;
- const all=[...subjects,...speakingTopics,...explorePosts.map(x=>x[0]),"Nouns","Simple Present Tense","Weekly English Test","Grammar","Notes","Tests"];
+ const readMatches=(siteData.readings||[]).filter(x=>x.title.toLowerCase().includes(q)||x.body.toLowerCase().includes(q));
+ const all=[...subjects,...speakingTopics,...readingTopics.map(x=>x[1]),...explorePosts.map(x=>x[0]),"Nouns","Simple Present Tense","Weekly English Test","Grammar","Notes","Tests","Reading"];
  const matches=all.filter(x=>x.toLowerCase().includes(q));
- document.getElementById("popular").innerHTML=matches.length?matches.map(t=>`<button class="card cardbtn" onclick="showTopic('${safe(t)}')"><h3>🔎 ${safe(t)}</h3><p>Search result</p></button>`).join(""):'<div class="card"><p>No matching topics found.</p></div>';
+ const html=[
+  ...readMatches.map(item=>`<button class="card cardbtn" onclick="openReadingItem('${safe(item.id)}')"><h3>📖 ${safe(item.title)}</h3><p>${safe(item.category)}</p></button>`),
+  ...matches.map(t=>`<button class="card cardbtn" onclick="showTopic('${safe(t)}')"><h3>🔎 ${safe(t)}</h3><p>Search result</p></button>`)
+ ].join("");
+ document.getElementById("popular").innerHTML=html||'<div class="card"><p>No matching topics found.</p></div>';
  document.getElementById("popular").scrollIntoView({behavior:"smooth",block:"center"})
 }
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
