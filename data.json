@@ -1,5 +1,13 @@
 {
   "bannerBg": "assets/bannerBg-1798770264339.jpg",
   "journeyBg": "assets/journeyBg-1798778710312.jpg",
-  "readings": []
+  "readings": [
+    {
+      "id": "r_1798778896553",
+      "category": "Daily Reading",
+      "title": "Self Introduction",
+      "body": "My name is Shabbir. I am a student. I wake up early in the morning. First, I brush my teeth and wash my face. Then, I take a bath and get ready for my daily activities. I eat my breakfast and start my work. I believe that every day is a new opportunity to learn something. I try to improve my English reading, writing and speaking skills. I read books and learn new words every day. Sometimes, I make mistakes, but I never give up. I believe that practice makes a person perfect. I always respect my teachers and elders. I want to become a successful person in life. My dream is to achieve my goals through hard work, patience and dedication.",
+      "date": "1/1/2027"
+    }
+  ]
 }
